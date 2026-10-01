@@ -2,7 +2,7 @@ const PAGE_SIZE = 50;
 const state = { all: [], filtered: [], page: 0, selected: null };
 
 const ui = Object.fromEntries([
-  "status", "stats", "query", "reason", "language", "year", "sort", "clear",
+  "loader", "stats", "query", "reason", "language", "year", "sort", "clear",
   "resultTitle", "pageInfo", "prev", "next", "rows", "detail", "distribution",
 ].map(id => [id, document.getElementById(id)]));
 
@@ -13,23 +13,23 @@ const fmt = value => new Intl.NumberFormat("zh-CN").format(value);
 
 async function init() {
   try {
-    const response = await fetch("./data/catalog.json");
+    const response = await fetch("./data/catalog.json?v=3");
     if (!response.ok) throw new Error(`静态数据文件返回 ${response.status}`);
     const catalog = await response.json();
     state.all = catalog.items || [];
     for (const item of state.all) {
-      item._search = [item.n, item.name, item.p, item.c, item.site, item.disc, item.org]
+      item._search = [item.n, item.name, item.p, item.c, item.site, item.disc, item.org, item.origin, item.os, item.oe]
         .filter(Boolean).join(" ").toLocaleLowerCase();
     }
     populateFilters();
-    renderStats(catalog.generated_at);
+    renderStats();
     renderDistribution();
     bindEvents();
     applyFilters();
-    ui.status.textContent = `静态数据库已就绪 · ${fmt(state.all.length)} 条记录`;
   } catch (error) {
-    ui.status.textContent = `载入失败：${error.message}`;
     ui.rows.innerHTML = `<tr><td colspan="4">无法读取静态数据库。请确认 data/catalog.json 已随网站发布。</td></tr>`;
+  } finally {
+    ui.loader.hidden = true;
   }
 }
 
@@ -51,20 +51,15 @@ function populateFilters() {
   }
 }
 
-function renderStats(generatedAt) {
+function renderStats() {
   const citations = state.all.filter(x => x.c).length;
-  const discoveries = state.all.filter(x => x.dd).length;
   const years = state.all.map(x => x.dy).filter(Number.isFinite);
-  const lexical = state.all.filter(x => x.lang && x.lex === "词汇性名称").length;
   const cards = [
     [fmt(state.all.length), "已命名小行星"],
     [fmt(citations), "有 MPC 命名引文"],
-    [fmt(discoveries), "有发现资料"],
-    [fmt(lexical), "高置信度词汇语言"],
     [years.length ? `${Math.min(...years)}–${Math.max(...years)}` : "—", "发现年份范围"],
   ];
   ui.stats.innerHTML = cards.map(([value, label]) => `<div><strong>${value}</strong><span>${label}</span></div>`).join("");
-  if (generatedAt) ui.status.title = `静态数据生成时间：${generatedAt}`;
 }
 
 function bindEvents() {
@@ -141,12 +136,20 @@ function line(label, value) {
   return `<div><dt>${esc(label)}</dt><dd>${esc(value ?? "—")}</dd></div>`;
 }
 
+function linkLine(label, value) {
+  if (!value) return line(label, null);
+  return `<div><dt>${esc(label)}</dt><dd><a href="${esc(value)}" target="_blank" rel="noopener noreferrer">打开来源</a></dd></div>`;
+}
+
 function renderDetail(item) {
   ui.detail.innerHTML = `
     <div class="detail-heading"><p class="eyebrow">RECORD ${item.n}</p><h2>(${item.n}) ${esc(item.name)}</h2><p>${esc(item.p || "")}</p></div>
     <section><h3>MPC 命名引文</h3><p class="citation">${esc(item.c || "当前数据中没有命名引文。")}</p></section>
     <section><h3>研究字段</h3><dl>
       ${line("理由分类", item.reason)}${line("分类置信度", item.rc)}
+      ${line("名称来源", item.os)}${line("来源判定", item.origin)}
+      ${line("来源置信度", item.oc)}${line("复核状态", item.ost)}
+      ${line("判定依据", item.oe)}${line("判定方法", item.om)}
       ${line("名称词汇状态", item.lex)}${line("词汇语言", item.lang || "不判定")}
       ${line("语言置信度", item.lc)}${line("语言证据", item.le)}
     </dl></section>
@@ -156,7 +159,7 @@ function renderDetail(item) {
       ${line("发现主体类型", item.actor)}
     </dl></section>
     <section><h3>资料来源</h3><dl>
-      ${line("发布参考", item.pr)}${line("MPC 来源", item.sm)}${line("发现资料来源", item.sd)}
+      ${line("发布参考", item.pr)}${line("名称来源资料", item.ors)}${linkLine("名称来源链接", item.ou)}${line("MPC 来源", item.sm)}${line("发现资料来源", item.sd)}
     </dl></section>`;
 }
 

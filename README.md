@@ -36,3 +36,13 @@ python -m http.server 8000 --directory site
 ```powershell
 python scripts/export_static_catalog.py path\to\asteroids.sqlite3 --output site/data/catalog.json
 ```
+
+## 名称来源与神话人物分类
+
+在独立的数据增强步骤中，为每条记录写入名称来源、判定依据、置信度和复核状态，并把神话、传说或宗教叙事中具有身份的个体归入“神话人物”：
+
+```powershell
+python scripts/enrich_name_origins.py site/data/catalog.json
+```
+
+有 MPC 命名引文的记录依据引文判定；缺少引文的记录只有在人工复核的实体表中精确命中才自动归类，其余保留“待复核”，不根据拼写猜测。
