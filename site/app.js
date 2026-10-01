@@ -13,7 +13,7 @@ const fmt = value => new Intl.NumberFormat("zh-CN").format(value);
 
 async function init() {
   try {
-    const response = await fetch("./data/catalog.json?v=3");
+    const response = await fetch("./data/catalog.json?v=4");
     if (!response.ok) throw new Error(`静态数据文件返回 ${response.status}`);
     const catalog = await response.json();
     state.all = catalog.items || [];
@@ -158,6 +158,8 @@ function renderDetail(item) {
       ${line("第一轮依据", item.e1)}${linkLine("第一轮来源", item.s1)}
       ${line("复核分类", item.r2)}${line("复核置信度", item.c2)}
       ${line("复核依据", item.e2)}${linkLine("复核来源", item.s2)}
+      ${line("裁决分类", item.r3)}${line("裁决置信度", item.c3)}
+      ${line("裁决依据", item.e3)}${line("证据等级", item.el)}
     </dl></section>` : ""}
     <section><h3>发现资料</h3><dl>
       ${line("发现日期", item.dd)}${line("发现地点", item.site)}
@@ -165,7 +167,9 @@ function renderDetail(item) {
       ${line("发现主体类型", item.actor)}
     </dl></section>
     <section><h3>资料来源</h3><dl>
-      ${line("发布参考", item.pr)}${line("名称来源资料", item.ors)}${linkLine("名称来源链接", item.ou)}${line("MPC 来源", item.sm)}${line("发现资料来源", item.sd)}
+      ${line("发布参考", item.pr)}${line("名称来源资料", item.ors)}${linkLine("名称来源链接", item.ou)}
+      ${line("JPL 查询状态", item.jqs)}${line("JPL SPK-ID", item.jspk)}${line("JPL 命名引文", item.jc)}${line("JPL 引文参考", item.jcr)}${linkLine("JPL 记录", item.ju)}
+      ${line("MPC 来源", item.sm)}${line("发现资料来源", item.sd)}
     </dl></section>`;
 }
 

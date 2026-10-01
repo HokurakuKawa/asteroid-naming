@@ -26,7 +26,7 @@ WIKIDATA_P138 = "https://www.wikidata.org/wiki/Property:P138"
 LABELS = {
     "person": "人物纪念", "place": "地理地名", "institution": "机构与团体",
     "nature": "自然与生物", "science": "科学与技术", "culture": "文化与艺术",
-    "myth": "神话人物", "event": "事件与概念",
+    "myth": "神话人物", "myth_place": "神话与宗教", "event": "事件与概念",
 }
 
 
@@ -37,21 +37,17 @@ def category_first(text: str) -> tuple[str | None, str]:
         return None, ""
     patterns = (
         ("myth", r"\b(?:goddess|god|deity|nymph|titan|muse|mythological)\b"),
-        ("person", r"\b(?:named (?:in |to )?(?:honou?r|memory) of|in honou?r of|in memory of|"
-                   r"father|mother|son|daughter|brothers?)\b"),
-        ("person", r"\b(?:named for|named after) (?:the )?(?:astronomer|scientist|artist|writer|"
-                   r"composer|poet|engineer|teacher|professor|doctor|historian)\b"),
-        ("person", r"\b(?:[A-Z][a-z]+ \([0-9]{4}[–-][0-9]{4}\)|born [0-9]{4}).{0,120}\b"
-                   r"(?:astronomer|scientist|artist|writer|composer|poet|engineer|teacher)\b"),
         ("institution", r"\b(?:observatory|university|school|college|academy|institute|"
                          r"society|association|foundation|laboratory|museum|library|club|company)\b"),
-        ("place", r"\b(?:city|town|village|capital|port|state|country|province|region|"
+        ("place", r"\b(?:city|town|village|capital|municipality|commune|port|state|country|province|region|"
                     r"river|lake|mountain|island|bay|harbo[u]?r|desert|valley|coast|district)\b"),
         ("nature", r"\b(?:species|genus|plant|animal|bird|fish|tree|flower|fossil|meteorite)\b"),
-        ("science", r"\b(?:mathematical|physics|astronomy|science|technology|telescope|"
-                      r"spacecraft|satellite|computer)\b"),
         ("culture", r"\b(?:novel|book|film|movie|opera|music|painting|poem|fictional|"
                        r"comic|anime|manga|character)\b"),
+        ("person", r"\b(?:named (?:in |to )?(?:honou?r|memory) of|in honou?r of|in memory of|"
+                   r"father|mother|son|daughter|brothers?|born|recognition of|devoted service)\b"),
+        ("science", r"\b(?:mathematical constant|physical principle|scientific concept|technology|"
+                      r"telescope|spacecraft|satellite|computer (?:program|code|system))\b"),
         ("event", r"\b(?:anniversary|festival|earthquake|war|treaty|exhibition|language|"
                      r"word signifies|number of this minor planet|commemorate)\b"),
     )
@@ -68,19 +64,20 @@ def category_review(text: str) -> tuple[str | None, str]:
     if re.search(r"\b(?:name (?:is|was) due to|name (?:was )?proposed|proposed the name)\b", low):
         return None, ""
     patterns = (
-        ("culture", r"\b(?:fictional|literary|novelist|playwright|film|cinema|cartoon|"
-                       r"musical|composer|painter|sculptor|poetry)\b"),
         ("myth", r"\b(?:mythology|mythological|roman god|greek god|goddess|deity|"
                     r"olympian|nymph|titan|muse)\b"),
+        ("culture", r"\b(?:fictional|literary|novelist|playwright|film|cinema|cartoon|"
+                       r"musical|composer|painter|sculptor|poetry)\b"),
         ("institution", r"\b(?:observatory|research (?:centre|center)|research institute|"
                          r"university|school|foundation|society|association|organization|agency)\b"),
         ("nature", r"\b(?:animal|bird|insect|mammal|plant|genus|species|botanical|"
                     r"zoological|fossil)\b"),
-        ("place", r"\b(?:located|situated|capital|municipality|city|town|village|county|"
-                    r"prefecture|river|lake|mountain|island|peninsula|cape|bay|coast)\b"),
-        ("person", r"\b(?:named for|named after|in honour of|in honor of|memory of|"
+        ("place", r"\b(?:located|situated|capital|municipality|commune|city|town|village|county|"
+                    r"prefecture|state|country|province|region|port|harbo[u]?r|river|lake|"
+                    r"mountain|island|peninsula|cape|bay|coast|district)\b"),
+        ("person", r"\b(?:in honour of|in honor of|memory of|recognition of|devoted service|"
                      r"historian|astronomer|physicist|mathematician|teacher|doctor|"
-                     r"president|chief|ruler|king|queen|born)\b"),
+                     r"president|ruler|king|queen|born)\b"),
         ("event", r"\b(?:commemorat|anniversary|disaster|earthquake|olympic|festival|"
                      r"international language|last of a group|signifies)\b"),
         ("science", r"\b(?:scientific|astronomical|mathematical|technology|space mission|"
@@ -96,12 +93,14 @@ def category_review(text: str) -> tuple[str | None, str]:
 def wikidata_namesakes(numbers: list[int]) -> dict[int, list[dict]]:
     """Resolve namesakes only through the number-linked P716 → P138 chain."""
     values = " ".join(f'"{20000000 + number}"' for number in numbers)
-    query = f'''SELECT DISTINCT ?spkid ?asteroid ?namesake ?namesakeLabel ?description WHERE {{
+    query = f'''SELECT ?spkid ?asteroid ?namesake ?namesakeLabel ?description
+      (GROUP_CONCAT(DISTINCT ?typeLabel; separator=" | ") AS ?types) WHERE {{
       VALUES ?spkid {{ {values} }}
       ?asteroid wdt:P716 ?spkid ; wdt:P138 ?namesake .
       OPTIONAL {{ ?namesake schema:description ?description FILTER(LANG(?description) = "en") }}
       OPTIONAL {{ ?namesake rdfs:label ?namesakeLabel FILTER(LANG(?namesakeLabel) = "en") }}
-    }}'''
+      OPTIONAL {{ ?namesake wdt:P31 ?type . ?type rdfs:label ?typeLabel FILTER(LANG(?typeLabel) = "en") }}
+    }} GROUP BY ?spkid ?asteroid ?namesake ?namesakeLabel ?description'''
     params = urllib.parse.urlencode({"query": query, "format": "json"})
     request = urllib.request.Request(
         f"{WIKIDATA_ENDPOINT}?{params}",
@@ -116,7 +115,7 @@ def wikidata_namesakes(numbers: list[int]) -> dict[int, list[dict]]:
             "namesake": row.get("namesake", {}).get("value"),
             "label": row.get("namesakeLabel", {}).get("value", ""),
             "description": row.get("description", {}).get("value", ""),
-            "type": "",
+            "type": row.get("types", {}).get("value", ""),
         })
     return result
 
@@ -124,12 +123,38 @@ def wikidata_namesakes(numbers: list[int]) -> dict[int, list[dict]]:
 def structured_first(record: dict) -> tuple[str | None, str]:
     """First-pass agent profile: classify namesake from its Wikidata type/description."""
     text = f"{record['type']} {record['description']}".casefold()
+    myth_place = re.search(r"\b(?:fictional|mythical|mythological) (?:mountain|land|place|city|"
+                           r"island|realm|region|location|district)\b", text)
+    if myth_place:
+        return LABELS["myth_place"], myth_place.group(0)
+    myth_person = re.search(r"\b(?:mythological (?:greek )?character|goddess|deity|nymph|titan|"
+                            r"muse|oceanid|dryad)\b", text)
+    if myth_person:
+        return LABELS["myth"], myth_person.group(0)
+    if re.search(r"\b(?:astronomer|scientist|writer|artist|composer|politician|teacher|physician|"
+                 r"mathematician|engineer|human|person)\b", text):
+        match = re.search(r"\b(?:astronomer|scientist|writer|artist|composer|politician|teacher|"
+                          r"physician|mathematician|engineer|human|person)\b", text)
+        return LABELS["person"], match.group(0)
     return category_first(text)
 
 
 def structured_review(record: dict) -> tuple[str | None, str]:
     """Independent review profile, deliberately relying on a different cue set."""
     text = f"{record['description']} {record['type']}".casefold()
+    myth_place = re.search(r"\b(?:fictional|mythical|mythological) (?:mountain|land|place|city|"
+                           r"island|realm|region|location|district)\b", text)
+    if myth_place:
+        return LABELS["myth_place"], myth_place.group(0)
+    myth_person = re.search(r"\b(?:mythological (?:greek )?character|goddess|deity|nymph|titan|"
+                            r"muse|oceanid|dryad)\b", text)
+    if myth_person:
+        return LABELS["myth"], myth_person.group(0)
+    if re.search(r"\b(?:astronomer|scientist|writer|artist|composer|politician|teacher|physician|"
+                 r"mathematician|engineer|human|person)\b", text):
+        match = re.search(r"\b(?:astronomer|scientist|writer|artist|composer|politician|teacher|"
+                          r"physician|mathematician|engineer|human|person)\b", text)
+        return LABELS["person"], match.group(0)
     return category_review(text)
 
 
