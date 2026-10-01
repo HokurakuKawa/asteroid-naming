@@ -153,6 +153,12 @@ function renderDetail(item) {
       ${line("名称词汇状态", item.lex)}${line("词汇语言", item.lang || "不判定")}
       ${line("语言置信度", item.lc)}${line("语言证据", item.le)}
     </dl></section>
+    ${item.r1 || item.r2 ? `<section><h3>自动分类复核记录</h3><dl>
+      ${line("第一轮分类", item.r1)}${line("第一轮置信度", item.c1)}
+      ${line("第一轮依据", item.e1)}${linkLine("第一轮来源", item.s1)}
+      ${line("复核分类", item.r2)}${line("复核置信度", item.c2)}
+      ${line("复核依据", item.e2)}${linkLine("复核来源", item.s2)}
+    </dl></section>` : ""}
     <section><h3>发现资料</h3><dl>
       ${line("发现日期", item.dd)}${line("发现地点", item.site)}
       ${line("发现者", item.disc)}${line("发现组织", item.org)}
