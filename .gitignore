@@ -2,3 +2,4 @@ __pycache__/
 *.py[cod]
 .map-cache/
 .jpl-cache/
+.expert-cache/

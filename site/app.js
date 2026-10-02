@@ -2,7 +2,7 @@ const PAGE_SIZE = 50;
 const state = { all: [], filtered: [], page: 0, selected: null };
 
 const ui = Object.fromEntries([
-  "loader", "stats", "query", "reason", "language", "year", "sort", "clear",
+  "loader", "stats", "query", "reason", "language", "confidence", "evidence", "decision", "year", "sort", "clear",
   "resultTitle", "pageInfo", "prev", "next", "rows", "detail", "distribution",
 ].map(id => [id, document.getElementById(id)]));
 
@@ -13,12 +13,12 @@ const fmt = value => new Intl.NumberFormat("zh-CN").format(value);
 
 async function init() {
   try {
-    const response = await fetch("./data/catalog.json?v=4");
+    const response = await fetch("./data/catalog.json?v=5");
     if (!response.ok) throw new Error(`静态数据文件返回 ${response.status}`);
     const catalog = await response.json();
     state.all = catalog.items || [];
     for (const item of state.all) {
-      item._search = [item.n, item.name, item.p, item.c, item.site, item.disc, item.org, item.origin, item.os, item.oe]
+      item._search = [item.n, item.name, item.p, item.c, item.site, item.disc, item.org, item.origin, item.fr, item.os, item.oe, item.namesake_type]
         .filter(Boolean).join(" ").toLocaleLowerCase();
     }
     populateFilters();
@@ -49,6 +49,15 @@ function populateFilters() {
   for (const [value, count] of valuesFor("lang")) {
     ui.language.insertAdjacentHTML("beforeend", `<option value="${esc(value)}">${esc(value)} (${fmt(count)})</option>`);
   }
+  for (const [value, count] of valuesFor("fs")) {
+    ui.confidence.insertAdjacentHTML("beforeend", `<option value="${esc(value)}">${esc(value)} (${fmt(count)})</option>`);
+  }
+  for (const [value, count] of valuesFor("eg")) {
+    ui.evidence.insertAdjacentHTML("beforeend", `<option value="${esc(value)}">${esc(value)} (${fmt(count)})</option>`);
+  }
+  for (const [value, count] of valuesFor("dm")) {
+    ui.decision.insertAdjacentHTML("beforeend", `<option value="${esc(value)}">${esc(value)} (${fmt(count)})</option>`);
+  }
 }
 
 function renderStats() {
@@ -65,10 +74,11 @@ function renderStats() {
 function bindEvents() {
   let timer;
   ui.query.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(applyFilters, 180); });
-  [ui.reason, ui.language, ui.year, ui.sort].forEach(el => el.addEventListener("change", applyFilters));
+  [ui.reason, ui.language, ui.confidence, ui.evidence, ui.decision, ui.year, ui.sort].forEach(el => el.addEventListener("change", applyFilters));
   ui.year.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(applyFilters, 180); });
   ui.clear.addEventListener("click", () => {
-    ui.query.value = ""; ui.reason.value = ""; ui.language.value = ""; ui.year.value = ""; ui.sort.value = "number";
+    ui.query.value = ""; ui.reason.value = ""; ui.language.value = ""; ui.confidence.value = "";
+    ui.evidence.value = ""; ui.decision.value = ""; ui.year.value = ""; ui.sort.value = "number";
     applyFilters();
   });
   ui.prev.addEventListener("click", () => { if (state.page > 0) { state.page -= 1; renderRows(); } });
@@ -91,11 +101,17 @@ function applyFilters() {
   const query = ui.query.value.trim().toLocaleLowerCase();
   const reason = ui.reason.value;
   const language = ui.language.value;
+  const confidence = ui.confidence.value;
+  const evidence = ui.evidence.value;
+  const decision = ui.decision.value;
   const year = ui.year.value ? Number(ui.year.value) : null;
   state.filtered = state.all.filter(item =>
     (!query || item._search.includes(query)) &&
     (!reason || item.reason === reason) &&
     (!language || item.lang === language) &&
+    (!confidence || item.fs === confidence) &&
+    (!evidence || item.eg === evidence) &&
+    (!decision || item.dm === decision) &&
     (!year || item.dy === year)
   );
   const sorter = {
@@ -126,7 +142,7 @@ function renderRows() {
     return `<tr data-index="${start + offset}"${selected} tabindex="0">
       <td><b>(${item.n}) ${esc(item.name)}</b><small>${esc(item.p || "")}</small></td>
       <td>${esc(item.dd || "未知")}<small>${esc(item.site || "")}</small></td>
-      <td><span class="tag">${esc(item.reason || "未知")}</span></td>
+      <td><span class="tag">${esc(item.reason || "未分类")}</span><small class="status-badge status-${esc(item.fs || "未复核")}">${esc(item.fs || "未复核")}</small></td>
       <td>${esc(item.lang || "—")}</td>
     </tr>`;
   }).join("");
@@ -138,12 +154,32 @@ function line(label, value) {
 
 function linkLine(label, value) {
   if (!value) return line(label, null);
-  return `<div><dt>${esc(label)}</dt><dd><a href="${esc(value)}" target="_blank" rel="noopener noreferrer">打开来源</a></dd></div>`;
+  let safe;
+  try { const url = new URL(value); if (url.protocol === "http:" || url.protocol === "https:") safe = url.href; } catch (_) {}
+  if (!safe) return line(label, value);
+  return `<div><dt>${esc(label)}</dt><dd><a href="${esc(safe)}" target="_blank" rel="noopener noreferrer">打开来源</a></dd></div>`;
+}
+
+function agentLine(label, agent) {
+  if (!agent) return line(label, null);
+  return line(label, [agent.category, agent.namesake, agent.type, agent.evidence].filter(Boolean).join(" · "));
+}
+
+function alternatives(item) {
+  if (!Array.isArray(item.alternatives) || !item.alternatives.length) return "";
+  return `<ul class="alternatives">${item.alternatives.map(value => `<li><b>${esc(value.category || "备选")}</b>：${esc(value.reason || "")}</li>`).join("")}</ul>`;
 }
 
 function renderDetail(item) {
   ui.detail.innerHTML = `
     <div class="detail-heading"><p class="eyebrow">RECORD ${item.n}</p><h2>(${item.n}) ${esc(item.name)}</h2><p>${esc(item.p || "")}</p></div>
+    <section class="decision-summary"><h3>专家结论</h3><p class="final-reason">${esc(item.fr || item.os || "尚无明确理由。")}</p><dl>
+      ${line("最终分类", item.reason)}${line("可信度状态", item.fs)}
+      ${line("判断可信度", item.cs == null ? null : `${item.cs}/100（Agent 判断分，非统计概率）`)}${line("证据等级", item.eg)}
+      ${line("命名对象", item.origin)}${line("对象类型", item.namesake_type)}
+      ${line("子类型", item.subtype)}${line("传统或语言", item.tradition)}
+      ${line("复核路径", item.dm)}${line("来源权威性", item.sa)}
+    </dl>${alternatives(item)}</section>
     <section><h3>MPC 命名引文</h3><p class="citation">${esc(item.c || "当前数据中没有命名引文。")}</p></section>
     <section><h3>研究字段</h3><dl>
       ${line("理由分类", item.reason)}${line("分类置信度", item.rc)}
@@ -153,14 +189,18 @@ function renderDetail(item) {
       ${line("名称词汇状态", item.lex)}${line("词汇语言", item.lang || "不判定")}
       ${line("语言置信度", item.lc)}${line("语言证据", item.le)}
     </dl></section>
-    ${item.r1 || item.r2 ? `<section><h3>自动分类复核记录</h3><dl>
+    ${item.a1d || item.a2d || item.a3d ? `<details class="audit"><summary>专家审计记录</summary><section><dl>
+      ${agentLine("专家 A", item.a1d)}${agentLine("专家 B", item.a2d)}${agentLine("裁决专家 C", item.a3d)}
+      ${line("分类信息明确度", item.ce)}${line("审查批次", item.review_batch)}${line("审查时间", item.reviewed_at)}
+    </dl></section></details>` : ""}
+    ${item.r1 || item.r2 ? `<details class="audit"><summary>旧版自动分类记录</summary><section><dl>
       ${line("第一轮分类", item.r1)}${line("第一轮置信度", item.c1)}
       ${line("第一轮依据", item.e1)}${linkLine("第一轮来源", item.s1)}
       ${line("复核分类", item.r2)}${line("复核置信度", item.c2)}
       ${line("复核依据", item.e2)}${linkLine("复核来源", item.s2)}
       ${line("裁决分类", item.r3)}${line("裁决置信度", item.c3)}
       ${line("裁决依据", item.e3)}${line("证据等级", item.el)}
-    </dl></section>` : ""}
+    </dl></section></details>` : ""}
     <section><h3>发现资料</h3><dl>
       ${line("发现日期", item.dd)}${line("发现地点", item.site)}
       ${line("发现者", item.disc)}${line("发现组织", item.org)}
@@ -174,10 +214,17 @@ function renderDetail(item) {
 }
 
 function renderDistribution() {
-  const values = valuesFor("reason");
-  const max = Math.max(...values.map(([, count]) => count), 1);
-  ui.distribution.innerHTML = values.map(([value, count]) => `<div class="bar-row">
-    <span>${esc(value)}</span><div><i style="width:${(count / max * 100).toFixed(2)}%"></i></div><b>${fmt(count)}</b>
+  const grouped = new Map();
+  for (const item of state.all) {
+    if (!item.reason || item.reason === "来源未考证") continue;
+    const row = grouped.get(item.reason) || {verified: 0, inferred: 0};
+    if (["已证实", "高度可信", "较可信"].includes(item.fs)) row.verified += 1; else row.inferred += 1;
+    grouped.set(item.reason, row);
+  }
+  const values = [...grouped.entries()].sort((a, b) => (b[1].verified + b[1].inferred) - (a[1].verified + a[1].inferred));
+  const max = Math.max(...values.map(([, value]) => value.verified + value.inferred), 1);
+  ui.distribution.innerHTML = `<p class="legend"><span>■ 已证实/较可信</span><span>■ 最佳推断/低置信度</span></p>` + values.map(([value, counts]) => `<div class="bar-row">
+    <span>${esc(value)}</span><div><i class="verified" style="width:${(counts.verified / max * 100).toFixed(2)}%"></i><i class="inferred" style="width:${(counts.inferred / max * 100).toFixed(2)}%"></i></div><b>${fmt(counts.verified + counts.inferred)}</b>
   </div>`).join("");
 }
 

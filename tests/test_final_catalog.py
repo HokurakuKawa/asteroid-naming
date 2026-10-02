@@ -1,5 +1,6 @@
 import json
 import unittest
+import urllib.parse
 from pathlib import Path
 
 
@@ -14,11 +15,34 @@ class FinalCatalogTests(unittest.TestCase):
 
     def test_every_record_has_final_category_evidence_level_and_status(self):
         self.assertEqual(len(self.payload["items"]), 26519)
+        categories = {
+            "人物纪念", "地理地名", "机构与团体", "科学与技术", "文化与艺术",
+            "自然与生物", "事件与概念", "神话人物", "神话与宗教", "来源未考证",
+        }
+        statuses = {
+            "已证实", "高度可信", "较可信", "最佳推断", "低置信度推测", "来源未考证", "双重来源",
+        }
         for item in self.payload["items"]:
-            self.assertNotIn(item.get("reason"), {"未知", "其他/待人工编码"})
-            self.assertTrue(item.get("reason"))
-            self.assertTrue(item.get("el"))
-            self.assertTrue(item.get("ost"))
+            self.assertIn(item.get("reason"), categories)
+            self.assertIn(item.get("fs"), statuses)
+            self.assertIn(item.get("eg"), {"E0", "E1", "E2", "E3", "E4"})
+            self.assertIn(item.get("dm"), {"blind-agreement", "adjudicated", "prior-best-guess", "abstained", "expert-override"})
+            self.assertTrue(item.get("fr"))
+            self.assertTrue(item.get("namesake_type"))
+            self.assertGreaterEqual(item.get("cs"), 20)
+            self.assertLessEqual(item.get("cs"), 99)
+            self.assertTrue(item.get("agent_versions"))
+            self.assertTrue(item.get("evidence_hash") or item.get("reason") == "来源未考证")
+
+    def test_guesses_have_limits_and_alternatives(self):
+        for item in self.payload["items"]:
+            if item.get("fs") in {"最佳推断", "低置信度推测"}:
+                self.assertIn("推测", item["fr"])
+                self.assertTrue(item.get("alternatives"))
+
+    def test_source_links_use_safe_protocols(self):
+        for item in self.payload["items"]:
+            self.assertIn(urllib.parse.urlparse(item["ou"]).scheme, {"http", "https"})
 
     def test_fixed_review_cases(self):
         expected = {
@@ -31,6 +55,13 @@ class FinalCatalogTests(unittest.TestCase):
             1428: "地理地名",
             1430: "地理地名",
             1781: "人物纪念",
+            1510: "人物纪念",
+            2104: "机构与团体",
+            2672: "地理地名",
+            3344: "地理地名",
+            847420: "机构与团体",
+            875129: "机构与团体",
+            858332: "地理地名",
         }
         for number, category in expected.items():
             self.assertEqual(self.by_number[number]["reason"], category)

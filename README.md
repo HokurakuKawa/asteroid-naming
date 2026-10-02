@@ -45,4 +45,17 @@ python scripts/export_static_catalog.py path\to\asteroids.sqlite3 --output site/
 python scripts/enrich_name_origins.py site/data/catalog.json
 ```
 
-有 MPC 命名引文的记录依据引文判定；缺少引文的记录只有在人工复核的实体表中精确命中才自动归类，其余保留“待复核”，不根据拼写猜测。
+## 全库专家复核
+
+当前目录中的静态数据已经过全库复核。两套独立规则只读取原始证据包，不读取旧分类；两者在命名对象、实体类型和类别上一致时直接通过，否则进入裁决。专项专家覆盖了 1,674 条有正式引文但旧分类器未理解的记录，以及 417 条 1–1000 号的早期无引文记录。
+
+重新构建时使用：
+
+```powershell
+python scripts/expert_review_all_names.py `
+  --catalog site/data/catalog.json `
+  --override data/expert_citation_overrides.json `
+  --override data/expert_historical_overrides.json
+```
+
+`cs` 是 20–99 的 Agent 判断可信度分，不是统计概率。低证据记录会显示“最佳推断”或“低置信度推测”，并保留备选解释；连候选命名对象也无法形成时才使用“来源未考证”。网站运行时仍只读取本地 JSON，不在线查询外部接口。
