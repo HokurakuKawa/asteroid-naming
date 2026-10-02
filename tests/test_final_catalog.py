@@ -14,7 +14,7 @@ class FinalCatalogTests(unittest.TestCase):
         cls.by_number = {item["n"]: item for item in cls.payload["items"]}
 
     def test_every_record_has_final_category_evidence_level_and_status(self):
-        self.assertEqual(len(self.payload["items"]), 26519)
+        self.assertEqual(len(self.payload["items"]), 26522)
         categories = {
             "人物纪念", "地理地名", "机构与团体", "科学与技术", "文化与艺术",
             "自然与生物", "事件与概念", "神话人物", "神话与宗教", "来源未考证",
@@ -26,7 +26,7 @@ class FinalCatalogTests(unittest.TestCase):
             self.assertIn(item.get("reason"), categories)
             self.assertIn(item.get("fs"), statuses)
             self.assertIn(item.get("eg"), {"E0", "E1", "E2", "E3", "E4"})
-            self.assertIn(item.get("dm"), {"blind-agreement", "adjudicated", "prior-best-guess", "abstained", "expert-override", "curated-convention"})
+            self.assertIn(item.get("dm"), {"blind-agreement", "adjudicated", "prior-best-guess", "abstained", "expert-override", "curated-convention", "china-cross-review"})
             self.assertTrue(item.get("fr"))
             self.assertTrue(item.get("namesake_type"))
             self.assertGreaterEqual(item.get("cs"), 20)

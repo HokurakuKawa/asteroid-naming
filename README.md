@@ -1,6 +1,6 @@
 # 小行星命名研究库
 
-这是一个完全独立的静态网站。页面和 26,519 条小行星记录均保存在本仓库中，运行时不连接外部查询 API。
+这是一个完全独立的静态网站。页面和 26,522 条小行星记录均保存在本仓库中，运行时不连接外部查询 API。
 
 ## 发布到自己的 GitHub
 
@@ -55,7 +55,19 @@ python scripts/enrich_name_origins.py site/data/catalog.json
 python scripts/expert_review_all_names.py `
   --catalog site/data/catalog.json `
   --override data/expert_citation_overrides.json `
-  --override data/expert_historical_overrides.json
+  --override data/expert_historical_overrides.json `
+  --override data/china_name_overrides.json
 ```
 
 `cs` 是 20–99 的 Agent 判断可信度分，不是统计概率。低证据记录会显示“最佳推断”或“低置信度推测”，并保留备选解释；连候选命名对象也无法形成时才使用“来源未考证”。网站运行时仍只读取本地 JSON，不在线查询外部接口。
+
+## 中国相关名称交叉复核
+
+孙国佑整理的[“和中国有关的小行星命名”](https://sunguoyou.lamost.org/chinaname.html)仅作为中文辅助索引。构建脚本动态发现 Ninja Tables 数据地址，再按永久编号用 JPL SBDB 核对名称、SPK-ID 与正式命名引文；缓存和网页快照保存在已忽略的 `.china-cache` 目录。
+
+```powershell
+python scripts/review_china_names.py
+python scripts/apply_china_review.py
+```
+
+复核结果保存在 `data/china_name_overrides.json`，并可作为最后一个覆盖层传给 `expert_review_all_names.py`。正式 MPC/WGSBN/JPL 引文决定命名对象与类别；网页只提供中文名称和中国关联线索。人物的职业、任职机构和研究领域不会替代人物本身。

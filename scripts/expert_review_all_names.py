@@ -274,6 +274,8 @@ def load_overrides(paths: list[Path]) -> dict[int, dict]:
         data = json.loads(path.read_text(encoding="utf-8"))
         for record in data if isinstance(data, list) else data.get("items", []):
             normalized = dict(record)
+            if normalized.get("override_allowed") is False:
+                continue
             if normalized.get("category") is None:
                 normalized["category"] = UNVERIFIED
             if normalized.get("category") in VALID_CATEGORIES:
@@ -317,10 +319,18 @@ def reason_zh(name: str, result: dict, source_name: str, quote: str, score: int)
 def review(catalog: Path, output: Path, cache: Path, override_paths: list[Path]) -> None:
     payload = json.loads(catalog.read_text(encoding="utf-8"))
     items = payload["items"]
+    overrides = load_overrides(override_paths)
+    existing_numbers = {item["n"] for item in items}
+    for number, override in overrides.items():
+        catalog_record = override.get("catalog_record")
+        if number not in existing_numbers and isinstance(catalog_record, dict):
+            items.append(dict(catalog_record))
+            existing_numbers.add(number)
+    items.sort(key=lambda item: item["n"])
+    payload["total"] = len(items)
     unresolved = [item for item in items if item.get("reason") == UNVERIFIED]
     original_unresolved_count = payload.get("expert_review", {}).get("previously_unverified", len(unresolved))
     wiki = fetch_wikipedia(unresolved, cache / "wikipedia.json")
-    overrides = load_overrides(override_paths)
     counts = Counter()
     reviewed_at = datetime.now(timezone.utc).isoformat()
 
@@ -378,7 +388,7 @@ def review(catalog: Path, output: Path, cache: Path, override_paths: list[Path])
             source_url = override.get("source_url") or source_url
             source_name = "小行星命名史专家复核资料"
             text = override.get("evidence") or text
-            if source_url and "minorplanetcenter" in source_url:
+            if source_url and ("minorplanetcenter" in source_url or "ssd-api.jpl.nasa.gov" in source_url):
                 grade, source_authority = "E4", "官方来源"
             elif source_url and "wikidata.org" in source_url:
                 grade, source_authority = "E3", "编号精确关联的结构化来源"
@@ -386,6 +396,8 @@ def review(catalog: Path, output: Path, cache: Path, override_paths: list[Path])
                 grade, source_authority = "E2", "公开二手来源"
             score = int(override.get("confidence", score))
             flags = final["flags"]
+            if override.get("china_review_status"):
+                final["path"] = "china-cross-review"
 
         score = max(20, min(99, score))
         proposed_status = override.get("status") if override else None
@@ -432,6 +444,15 @@ def review(catalog: Path, output: Path, cache: Path, override_paths: list[Path])
             "ors": source_name, "ou": source_url, "oe": text or item.get("oe"),
             "evidence_hash": evidence_hash, "evidence_page": override.get("page") if override else None,
             "os": explanation, "ost": status, "rs": status,
+            "zh_name": override.get("zh_name") if override else item.get("zh_name"),
+            "china_relation": override.get("china_relation") if override else item.get("china_relation"),
+            "china_review_status": override.get("china_review_status") if override else item.get("china_review_status"),
+            "china_source_hash": override.get("china_source_hash") if override else item.get("china_source_hash"),
+            "china_row_ids": override.get("china_row_ids") if override else item.get("china_row_ids"),
+            "supporting_sources": override.get("supporting_sources") if override else item.get("supporting_sources"),
+            "china_a": override.get("china_a") if override else item.get("china_a"),
+            "china_b": override.get("china_b") if override else item.get("china_b"),
+            "china_c": override.get("china_c") if override else item.get("china_c"),
         })
         counts[status] += 1
 

@@ -13,12 +13,12 @@ const fmt = value => new Intl.NumberFormat("zh-CN").format(value);
 
 async function init() {
   try {
-    const response = await fetch("./data/catalog.json?v=5");
+    const response = await fetch("./data/catalog.json?v=6");
     if (!response.ok) throw new Error(`静态数据文件返回 ${response.status}`);
     const catalog = await response.json();
     state.all = catalog.items || [];
     for (const item of state.all) {
-      item._search = [item.n, item.name, item.p, item.c, item.site, item.disc, item.org, item.origin, item.fr, item.os, item.oe, item.namesake_type]
+      item._search = [item.n, item.name, item.p, item.c, item.site, item.disc, item.org, item.origin, item.fr, item.os, item.oe, item.namesake_type, item.zh_name, item.china_relation]
         .filter(Boolean).join(" ").toLocaleLowerCase();
     }
     populateFilters();
@@ -162,12 +162,29 @@ function linkLine(label, value) {
 
 function agentLine(label, agent) {
   if (!agent) return line(label, null);
-  return line(label, [agent.category, agent.namesake, agent.type, agent.evidence].filter(Boolean).join(" · "));
+  return line(label, [agent.category, agent.namesake, agent.type || agent.namesake_type, agent.evidence].filter(Boolean).join(" · "));
 }
 
 function alternatives(item) {
   if (!Array.isArray(item.alternatives) || !item.alternatives.length) return "";
   return `<ul class="alternatives">${item.alternatives.map(value => `<li><b>${esc(value.category || "备选")}</b>：${esc(value.reason || "")}</li>`).join("")}</ul>`;
+}
+
+function supportingSources(item) {
+  if (!Array.isArray(item.supporting_sources) || !item.supporting_sources.length) return "";
+  const rows = item.supporting_sources.map(source => {
+    let link = "";
+    try {
+      const url = new URL(source.url);
+      if (url.protocol === "http:" || url.protocol === "https:") {
+        link = ` · <a href="${esc(url.href)}" target="_blank" rel="noopener noreferrer">打开来源</a>`;
+      }
+    } catch (_) {}
+    const level = source.level || source.grade;
+    const claim = source.claim ? `：${esc(source.claim)}` : "";
+    return `<li><b>${esc(source.label || "辅助来源")}</b>${level ? `（${esc(level)}）` : ""}${claim}${link}</li>`;
+  }).join("");
+  return `<section><h3>辅助复核来源</h3><ul class="supporting-sources">${rows}</ul></section>`;
 }
 
 function renderDetail(item) {
@@ -178,8 +195,10 @@ function renderDetail(item) {
       ${line("判断可信度", item.cs == null ? null : `${item.cs}/100（Agent 判断分，非统计概率）`)}${line("证据等级", item.eg)}
       ${line("命名对象", item.origin)}${line("对象类型", item.namesake_type)}
       ${line("子类型", item.subtype)}${line("传统或语言", item.tradition)}
+      ${line("中国关联名称", item.zh_name)}${line("中国关联说明", item.china_relation)}
       ${line("复核路径", item.dm)}${line("来源权威性", item.sa)}
     </dl>${alternatives(item)}</section>
+    ${supportingSources(item)}
     <section><h3>MPC 命名引文</h3><p class="citation">${esc(item.c || "当前数据中没有命名引文。")}</p></section>
     <section><h3>研究字段</h3><dl>
       ${line("理由分类", item.reason)}${line("分类置信度", item.rc)}
@@ -192,6 +211,10 @@ function renderDetail(item) {
     ${item.a1d || item.a2d || item.a3d ? `<details class="audit"><summary>专家审计记录</summary><section><dl>
       ${agentLine("专家 A", item.a1d)}${agentLine("专家 B", item.a2d)}${agentLine("裁决专家 C", item.a3d)}
       ${line("分类信息明确度", item.ce)}${line("审查批次", item.review_batch)}${line("审查时间", item.reviewed_at)}
+    </dl></section></details>` : ""}
+    ${item.china_a || item.china_b || item.china_c ? `<details class="audit"><summary>中国相关名称复核</summary><section><dl>
+      ${agentLine("盲审专家 A", item.china_a)}${agentLine("盲审专家 B", item.china_b)}${agentLine("冲突裁决", item.china_c)}
+      ${line("名单匹配状态", item.china_review_status)}${line("网页内容哈希", item.china_source_hash)}
     </dl></section></details>` : ""}
     ${item.r1 || item.r2 ? `<details class="audit"><summary>旧版自动分类记录</summary><section><dl>
       ${line("第一轮分类", item.r1)}${line("第一轮置信度", item.c1)}
