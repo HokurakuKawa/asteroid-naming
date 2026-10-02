@@ -26,7 +26,7 @@ class FinalCatalogTests(unittest.TestCase):
             self.assertIn(item.get("reason"), categories)
             self.assertIn(item.get("fs"), statuses)
             self.assertIn(item.get("eg"), {"E0", "E1", "E2", "E3", "E4"})
-            self.assertIn(item.get("dm"), {"blind-agreement", "adjudicated", "prior-best-guess", "abstained", "expert-override"})
+            self.assertIn(item.get("dm"), {"blind-agreement", "adjudicated", "prior-best-guess", "abstained", "expert-override", "curated-convention"})
             self.assertTrue(item.get("fr"))
             self.assertTrue(item.get("namesake_type"))
             self.assertGreaterEqual(item.get("cs"), 20)
@@ -57,6 +57,7 @@ class FinalCatalogTests(unittest.TestCase):
             1781: "人物纪念",
             1510: "人物纪念",
             2104: "机构与团体",
+            2209: "地理地名",
             2672: "地理地名",
             3344: "地理地名",
             847420: "机构与团体",
@@ -65,6 +66,15 @@ class FinalCatalogTests(unittest.TestCase):
         }
         for number, category in expected.items():
             self.assertEqual(self.by_number[number]["reason"], category)
+
+    def test_conventional_early_names_are_confirmed(self):
+        conventional = list(range(1, 20)) + [22, 23, 24, 26, 27, 28, 29, 30, 580]
+        for number in conventional:
+            item = self.by_number[number]
+            self.assertEqual(item["fs"], "已证实")
+            self.assertEqual(item["dm"], "curated-convention")
+            self.assertGreaterEqual(item["cs"], 90)
+            self.assertIn("约定俗成", item["fr"])
 
     def test_jpl_matches_are_number_exact(self):
         for item in self.payload["items"]:

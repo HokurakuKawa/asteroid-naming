@@ -31,7 +31,7 @@ class ExpertReviewRuleTests(unittest.TestCase):
     def test_institutions_and_places(self):
         expected = {
             2104: "机构与团体", 2672: "地理地名", 3344: "地理地名",
-            847420: "机构与团体", 875129: "机构与团体", 858332: "地理地名",
+            2209: "地理地名", 847420: "机构与团体", 875129: "机构与团体", 858332: "地理地名",
         }
         for number, category in expected.items():
             _, _, final = self.classify(number)

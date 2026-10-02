@@ -94,7 +94,7 @@ SCIENCE_OBJECT = re.compile(r"\b(?:mathematical constant|physical principle|scie
                             r"algorithm|chemical element)\b", re.I)
 EVENT = re.compile(r"\b(?:anniversary|festival|earthquake|treaty|exhibition|conference|expedition|"
                    r"battle|war|independence|event|concept|word (?:means|signifies)|term for)\b", re.I)
-DIRECT_PLACE = re.compile(r"\bnamed (?:for|after|in honou?r of) (?:(?:the|a|an) )?(?:city|town|village|"
+DIRECT_PLACE = re.compile(r"\bnamed (?:for|after|in honou?r of) (?:(?:the|a|an) )?(?:[\w-]+ ){0,4}(?:city|town|village|"
                           r"capital|commune|state|country|province|region|district|canton|port|"
                           r"river|lake|mountain|island)\b", re.I)
 DIRECT_INSTITUTION = re.compile(r"\bnamed (?:for|after|in honou?r of) (?:(?:the|a|an) )?(?:university|"
@@ -132,12 +132,12 @@ def profile_a(text: str, name: str) -> dict:
     if MYTH_PERSON.search(excerpt):
         return {"category": "神话人物", "namesake": namesake, "type": TYPE_ZH["神话人物"],
                 "evidence": MYTH_PERSON.search(excerpt).group(0), "flags": []}
-    if DIRECT_INSTITUTION.search(excerpt) or SUBJECT_INSTITUTION.search(excerpt):
-        return {"category": "机构与团体", "namesake": namesake, "type": TYPE_ZH["机构与团体"],
-                "evidence": "direct institution", "flags": []}
     if DIRECT_PLACE.search(excerpt):
         return {"category": "地理地名", "namesake": namesake, "type": TYPE_ZH["地理地名"],
                 "evidence": "direct place", "flags": []}
+    if DIRECT_INSTITUTION.search(excerpt) or SUBJECT_INSTITUTION.search(excerpt):
+        return {"category": "机构与团体", "namesake": namesake, "type": TYPE_ZH["机构与团体"],
+                "evidence": "direct institution", "flags": []}
     if DIRECT_CULTURE.search(excerpt):
         return {"category": "文化与艺术", "namesake": namesake, "type": TYPE_ZH["文化与艺术"],
                 "evidence": "direct cultural work", "flags": []}
@@ -167,10 +167,10 @@ def profile_b(text: str, name: str) -> dict:
         category = "神话与宗教"
     elif MYTH_PERSON.search(excerpt):
         category = "神话人物"
-    elif DIRECT_INSTITUTION.search(excerpt) or SUBJECT_INSTITUTION.search(excerpt):
-        category = "机构与团体"
     elif DIRECT_PLACE.search(excerpt):
         category = "地理地名"
+    elif DIRECT_INSTITUTION.search(excerpt) or SUBJECT_INSTITUTION.search(excerpt):
+        category = "机构与团体"
     elif DIRECT_CULTURE.search(excerpt):
         category = "文化与艺术"
     elif DIRECT_PERSON.search(excerpt) or PERSON_STRONG.search(excerpt):
@@ -359,6 +359,16 @@ def review(catalog: Path, output: Path, cache: Path, override_paths: list[Path])
         if final["category"] == UNVERIFIED:
             score = 20
 
+        if curated and item.get("reason") != UNVERIFIED:
+            final = {
+                "category": item["reason"], "namesake": item["name"],
+                "type": TYPE_ZH.get(item["reason"]), "path": "curated-convention", "flags": [],
+            }
+            grade, score = "E3", 95
+            source_name = "早期小行星约定俗成名称与人工复核资料"
+            source_authority = "历史命名惯例与人工复核资料"
+            flags = []
+
         if override:
             final = {
                 "category": override["category"], "namesake": override.get("namesake") or item["name"],
@@ -386,6 +396,12 @@ def review(catalog: Path, output: Path, cache: Path, override_paths: list[Path])
         explanation = (override.get("reason_zh") if override else None) or reason_zh(
             item["name"], final, source_name, text, score
         )
+        if curated and not override:
+            explanation = (
+                f"依照早期小行星命名中约定俗成且经人工复核的名称对应，"
+                f"“{item['name']}”源自{text}。该命名对象属于{final['type']}，"
+                f"因此归入“{final['category']}”，状态记为已证实。"
+            )
         if final["category"] != UNVERIFIED:
             if score < 70 and "推测" not in explanation:
                 explanation = f"最佳推测为：{explanation}"
