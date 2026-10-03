@@ -26,7 +26,7 @@ class FinalCatalogTests(unittest.TestCase):
             self.assertIn(item.get("reason"), categories)
             self.assertIn(item.get("fs"), statuses)
             self.assertIn(item.get("eg"), {"E0", "E1", "E2", "E3", "E4"})
-            self.assertIn(item.get("dm"), {"blind-agreement", "adjudicated", "prior-best-guess", "abstained", "expert-override", "curated-convention", "china-cross-review"})
+            self.assertIn(item.get("dm"), {"blind-agreement", "adjudicated", "prior-best-guess", "abstained", "expert-override", "curated-convention", "china-cross-review", "single-reading", "single-reading-abstained"})
             self.assertTrue(item.get("fr"))
             self.assertTrue(item.get("namesake_type"))
             self.assertGreaterEqual(item.get("cs"), 20)

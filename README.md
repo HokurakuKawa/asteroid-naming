@@ -71,3 +71,19 @@ python scripts/apply_china_review.py
 ```
 
 复核结果保存在 `data/china_name_overrides.json`，并可作为最后一个覆盖层传给 `expert_review_all_names.py`。正式 MPC/WGSBN/JPL 引文决定命名对象与类别；网页只提供中文名称和中国关联线索。人物的职业、任职机构和研究领域不会替代人物本身。
+
+## 未证实记录的单次人工式判读
+
+当前基线中 `fs != 已证实` 的 2,149 条记录由一名命名史专家逐条阅读原始证据后直接判读。单次判读可以给出类别和 20–99 的判断可信度，不再要求两名专家一致；低证据结论继续明确显示为推测，无法形成候选对象时允许弃权。
+
+两个批次完成后，以显式输出路径应用结果：
+
+```powershell
+python scripts/apply_single_reviews.py `
+  --catalog site/data/catalog.json `
+  --batch data/single_review_batch_a.json `
+  --batch data/single_review_batch_b.json `
+  --output site/data/catalog.json
+```
+
+应用脚本会校验 2,149 条目标的完整覆盖、编号唯一性、证据摘录、HTTP/HTTPS 来源、证据等级与分数上限，并用固定哈希保证起始的 24,373 条“已证实”记录完全不变。新结论写入 `single_review`，旧 `a1d/a2d/a3d` 只作为历史复核记录保留。

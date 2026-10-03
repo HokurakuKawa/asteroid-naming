@@ -13,12 +13,13 @@ const fmt = value => new Intl.NumberFormat("zh-CN").format(value);
 
 async function init() {
   try {
-    const response = await fetch("./data/catalog.json?v=6");
+    const response = await fetch("./data/catalog.json?v=7");
     if (!response.ok) throw new Error(`静态数据文件返回 ${response.status}`);
     const catalog = await response.json();
     state.all = catalog.items || [];
     for (const item of state.all) {
-      item._search = [item.n, item.name, item.p, item.c, item.site, item.disc, item.org, item.origin, item.fr, item.os, item.oe, item.namesake_type, item.zh_name, item.china_relation]
+      item._search = [item.n, item.name, item.p, item.c, item.site, item.disc, item.org, item.origin, item.fr, item.os, item.oe, item.namesake_type, item.zh_name, item.china_relation,
+        item.single_review?.namesake, item.single_review?.reason_zh, item.single_review?.decisive_evidence]
         .filter(Boolean).join(" ").toLocaleLowerCase();
     }
     populateFilters();
@@ -165,6 +166,19 @@ function agentLine(label, agent) {
   return line(label, [agent.category, agent.namesake, agent.type || agent.namesake_type, agent.evidence].filter(Boolean).join(" · "));
 }
 
+function singleReview(item) {
+  const review = item.single_review;
+  if (!review) return "";
+  const flags = Array.isArray(review.ambiguity_flags) && review.ambiguity_flags.length
+    ? review.ambiguity_flags.join("；") : "无";
+  return `<section class="decision-summary single-review"><h3>单次人工式判读</h3><p class="final-reason">${esc(review.reason_zh)}</p><dl>
+    ${line("命名对象", review.namesake)}${line("对象类型", review.namesake_type)}
+    ${line("判读分类", review.category)}${line("判断可信度", `${review.confidence}/100（Agent 判断分，非统计概率）`)}
+    ${line("证据等级", review.evidence_grade)}${line("歧义标志", flags)}
+    ${line("决定性证据", review.decisive_evidence)}${linkLine("判读来源", review.source_url)}
+  </dl>${alternatives(review)}</section>`;
+}
+
 function alternatives(item) {
   if (!Array.isArray(item.alternatives) || !item.alternatives.length) return "";
   return `<ul class="alternatives">${item.alternatives.map(value => `<li><b>${esc(value.category || "备选")}</b>：${esc(value.reason || "")}</li>`).join("")}</ul>`;
@@ -190,7 +204,8 @@ function supportingSources(item) {
 function renderDetail(item) {
   ui.detail.innerHTML = `
     <div class="detail-heading"><p class="eyebrow">RECORD ${item.n}</p><h2>(${item.n}) ${esc(item.name)}</h2><p>${esc(item.p || "")}</p></div>
-    <section class="decision-summary"><h3>专家结论</h3><p class="final-reason">${esc(item.fr || item.os || "尚无明确理由。")}</p><dl>
+    ${singleReview(item)}
+    <section class="decision-summary"><h3>${item.single_review ? "最终采用结论" : "专家结论"}</h3><p class="final-reason">${esc(item.fr || item.os || "尚无明确理由。")}</p><dl>
       ${line("最终分类", item.reason)}${line("可信度状态", item.fs)}
       ${line("判断可信度", item.cs == null ? null : `${item.cs}/100（Agent 判断分，非统计概率）`)}${line("证据等级", item.eg)}
       ${line("命名对象", item.origin)}${line("对象类型", item.namesake_type)}
@@ -208,7 +223,7 @@ function renderDetail(item) {
       ${line("名称词汇状态", item.lex)}${line("词汇语言", item.lang || "不判定")}
       ${line("语言置信度", item.lc)}${line("语言证据", item.le)}
     </dl></section>
-    ${item.a1d || item.a2d || item.a3d ? `<details class="audit"><summary>专家审计记录</summary><section><dl>
+    ${item.a1d || item.a2d || item.a3d ? `<details class="audit"><summary>历史复核记录</summary><section><dl>
       ${agentLine("专家 A", item.a1d)}${agentLine("专家 B", item.a2d)}${agentLine("裁决专家 C", item.a3d)}
       ${line("分类信息明确度", item.ce)}${line("审查批次", item.review_batch)}${line("审查时间", item.reviewed_at)}
     </dl></section></details>` : ""}
