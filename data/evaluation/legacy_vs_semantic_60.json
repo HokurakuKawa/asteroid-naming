@@ -1,0 +1,3145 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "development": {
+      "records": 40,
+      "object_scored": 38,
+      "object_correct": 23,
+      "category_correct": 27,
+      "language_correct": 20,
+      "unsupported_confirmed": 3,
+      "object_accuracy": 0.6053,
+      "category_accuracy": 0.675,
+      "language_accuracy": 0.5
+    },
+    "holdout": {
+      "records": 20,
+      "object_scored": 18,
+      "object_correct": 13,
+      "category_correct": 15,
+      "language_correct": 9,
+      "unsupported_confirmed": 2,
+      "object_accuracy": 0.7222,
+      "category_accuracy": 0.75,
+      "language_accuracy": 0.45
+    },
+    "all": {
+      "records": 60,
+      "object_scored": 56,
+      "object_correct": 36,
+      "category_correct": 42,
+      "language_correct": 29,
+      "unsupported_confirmed": 5,
+      "object_accuracy": 0.6429,
+      "category_accuracy": 0.7,
+      "language_accuracy": 0.4833
+    }
+  },
+  "warning": "The new semantic review is the provisional reference draft itself; do not report its self-score as independent accuracy.",
+  "rows": [
+    {
+      "n": 2084,
+      "name": "Okayama",
+      "split": "development",
+      "legacy": {
+        "namesake": "the station of",
+        "category": "机构与团体",
+        "language": "日语",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "东京天文台冈山观测站",
+        "category": "机构与团体",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用站名 Okayama。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接纪念安放日本1.9米反射镜的东京天文台冈山站；发现地点和提出者只是背景。"
+      },
+      "checks": {
+        "object_correct": false,
+        "category_correct": true,
+        "language_correct": false,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "直接命名对象不符或旧对象过于笼统",
+        "语言结论不符或把文化背景当成直接语言"
+      ],
+      "key_quote": "Named for the station of the Tokyo Astronomical Observatory at which the Japanese 1.9-m reflector is located. Name proposed by the discoverer, following a suggestion by K. Tomita, who made an accidental discovery of this object at Okayama as 1965 HA.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 31109,
+      "name": "Janpalouš",
+      "split": "development",
+      "legacy": {
+        "namesake": "Janpalouš",
+        "category": "机构与团体",
+        "language": "捷克语",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Jan Palouš",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用被纪念者姓名。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接纪念天文学家 Jan Palouš；其任职机构不是命名对象。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": false,
+        "language_correct": false,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "主类别不符",
+        "语言结论不符或把文化背景当成直接语言"
+      ],
+      "key_quote": "Jan Palouš (b. 1949) supervises dynamical studies of galaxies in the Astronomical Institute of the Czech Academy of Sciences. As a leading representative in both Czech and international astronomical bodies he was instrumental in negotiating the entry of the Czech Republic into the European Southern Observatory.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 35170,
+      "name": "Mizunochisato",
+      "split": "holdout",
+      "legacy": {
+        "namesake": "Mizunochisato",
+        "category": "人物纪念",
+        "language": "日语",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Chisato Mizuno",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "姓氏与名字的拉丁字母形式。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接纪念日本业余天文学家 Chisato Mizuno；仓敷天文台只是其事迹。"
+      },
+      "checks": {
+        "object_correct": false,
+        "category_correct": true,
+        "language_correct": false,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "直接命名对象不符或旧对象过于笼统",
+        "语言结论不符或把文化背景当成直接语言"
+      ],
+      "key_quote": "Chisato Mizuno (1878–1941) was a Japanese amateur astronomer. He was an honorary member of the Oriental Astronomical Association, and was instrumental in establishing Japan''s first public observatory, the Kurashiki Observatory, in 1926.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3593,
+      "name": "Osip",
+      "split": "development",
+      "legacy": {
+        "namesake": "David J",
+        "category": "人物纪念",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "David J. Osip",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用姓氏 Osip。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接纪念 David J. Osip；MIT 与 Lowell Observatory 是履历背景。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [],
+      "key_quote": "Named in honor of David J. Osip. As an undergraduate at the Massachusetts Institute of Technology, Osip was involved in a number of projects concerning solar system occultation research, including both lunar occultations and the prediction of occultations of stars by Saturn's rings. In his current role as a research assistant at Lowell Observatory, he has taken part in asteroid occultation chases and has participated in an extensive program of cometary research. This research has involved the observation of comets using both photoelectric photometry and CCD imaging. Citation provided by D. G. Schleicher at the request of the discoverer.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 296968,
+      "name": "Ignatianum",
+      "split": "development",
+      "legacy": {
+        "namesake": "Ignatianum",
+        "category": "机构与团体",
+        "language": "波兰语",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Ignatianum 耶稣会哲学与教育大学",
+        "category": "机构与团体",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用大学专名 Ignatianum。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接以克拉科夫的 Ignatianum 大学命名，不以克拉科夫市命名。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": false,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "语言结论不符或把文化背景当成直接语言"
+      ],
+      "key_quote": "Ignatianum is the Jesuit University of Philosophy and Education in Krakow, Poland. This College is officially recognized by the state of Poland. In 1932, as the Faculty of Philosophy, it became a Catholic university.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 6204,
+      "name": "MacKenzie",
+      "split": "holdout",
+      "legacy": {
+        "namesake": "Norman MacKenzie",
+        "category": "人物纪念",
+        "language": "英语",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Norman MacKenzie",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用姓氏 MacKenzie。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接纪念学者 Norman MacKenzie；大学和研究对象均为背景。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": false,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "语言结论不符或把文化背景当成直接语言"
+      ],
+      "key_quote": "Named in honor of Norman MacKenzie, a leading scholar of the poetry of Gerard Manley Hopkins. Professor of English at the University of Rhodesia from 1954 to 1964, he has subsequently been at Queen's University in Canada. His works include co-editing the fourth edition of Hopkins' Poems (1967) and most recently the Oxford English Texts Poetical Works of Gerard Manley Hopkins (1990). MacKenzie has followed Hopkins' close observation of nature, especially astronomy, and has maintained an active interest in the sky throughout his life. Name proposed and citation prepared by D. H. Levy.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 13286,
+      "name": "Adamchauvin",
+      "split": "development",
+      "legacy": {
+        "namesake": "Adamchauvin",
+        "category": "机构与团体",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Christiane Adam Chauvin",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "由 Adam Chauvin 的姓名形式构成。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接纪念 Christiane Adam Chauvin；巴黎天文台是任职机构。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": false,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "主类别不符"
+      ],
+      "key_quote": "Christiane Adam Chauvin (b. 1952), of Paris Observatory, is responsible for research relationships with the European Community. The name was suggested by M. Fulchignoni.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4828,
+      "name": "Misenus",
+      "split": "development",
+      "legacy": {
+        "namesake": "Aeneas' herald and trumpeter",
+        "category": "神话人物",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "single-reading"
+      },
+      "new_semantic_review": {
+        "namesake": "Misenus",
+        "category": "神话人物",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用神话人物名。",
+          "status": "有依据的推断"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "有依据的推断"
+        },
+        "explanation_zh": "直接取自《埃涅阿斯纪》中的号手 Misenus；Misenum 地名是后续背景。"
+      },
+      "checks": {
+        "object_correct": false,
+        "category_correct": true,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "直接命名对象不符或旧对象过于笼统"
+      ],
+      "key_quote": "Named for Aeneas' herald and trumpeter. As Virgil tells it, Misenus unluckily blew on a conch shell just as the Trojan wanderers were making landfall in Italy, near Cumae, and the clear note of the shell so enraged the god Triton that he killed Misenus and threw his body on the beach. In later years a Roman fleet was stationed near the legendary place, at Misenum, named after Misenus. Name and citation provided by R. Preston at the request of the discoverers.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2347,
+      "name": "Vinata",
+      "split": "holdout",
+      "legacy": {
+        "namesake": "a daughter of Prajapati and wife of",
+        "category": "人物纪念",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Vinata",
+        "category": "神话人物",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用神话人物名。",
+          "status": "有依据的推断"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "有依据的推断"
+        },
+        "explanation_zh": "直接取自印度神话人物 Vinata。"
+      },
+      "checks": {
+        "object_correct": false,
+        "category_correct": false,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "直接命名对象不符或旧对象过于笼统",
+        "主类别不符"
+      ],
+      "key_quote": "Named for a daughter of Prajapati and wife of the sage Kasyapa in the mythology of India. She laid only two eggs, while her sister and Kasyapa's other wife laid a thousand. After five hundred years her sister's eggs hatched into serpents. Jealous and impatient, she broke the shell of one of her two eggs to find Aruna inside with only his upper half developed. The second egg hatched into Garuda, who had such spiritual purity as to exceed that of all his thousand half-brothers. Named by the Minor Planet Names Committee following a suggestion by F. Pilcher.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3990,
+      "name": "Heimdal",
+      "split": "development",
+      "legacy": {
+        "namesake": "the god of dawn and light in Norse mythology, son of Odin",
+        "category": "人物纪念",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Heimdal",
+        "category": "神话人物",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用神名 Heimdal。",
+          "status": "有依据的推断"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "有依据的推断"
+        },
+        "explanation_zh": "直接以北欧神话中的光明与黎明之神 Heimdal 命名。"
+      },
+      "checks": {
+        "object_correct": false,
+        "category_correct": false,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "直接命名对象不符或旧对象过于笼统",
+        "主类别不符"
+      ],
+      "key_quote": "Named after the god of dawn and light in Norse mythology, son of Odin, born of nine virgins (all sisters). He is the watchman of the Aesir and guards Bifrost, the bridge between heaven and earth, against the giants. He is famous for his eyesight and can hear the grass grow. When he blows his lure Gjallarhorn it is heard throughout the world.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2202,
+      "name": "Pele",
+      "split": "development",
+      "legacy": {
+        "namesake": "the goddess of fire in Hawaiian legend",
+        "category": "神话人物",
+        "language": "夏威夷语",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Pele",
+        "category": "神话人物",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用神名 Pele。",
+          "status": "有依据的推断"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "有依据的推断"
+        },
+        "explanation_zh": "直接以夏威夷传说中的火山女神 Pele 命名。"
+      },
+      "checks": {
+        "object_correct": false,
+        "category_correct": true,
+        "language_correct": false,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "直接命名对象不符或旧对象过于笼统",
+        "语言结论不符或把文化背景当成直接语言"
+      ],
+      "key_quote": "Named for the goddess of fire in Hawaiian legend. She made her home in the volcano Kilauea, after being driven out of the western sea by her angry sister, the sea goddess.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 11284,
+      "name": "Belenus",
+      "split": "holdout",
+      "legacy": {
+        "namesake": "Belenus",
+        "category": "人物纪念",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Belenus",
+        "category": "神话人物",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用神名 Belenus。",
+          "status": "有依据的推断"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "有依据的推断"
+        },
+        "explanation_zh": "直接以高卢光明神 Belenus 命名。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": false,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "主类别不符"
+      ],
+      "key_quote": "Belenus, husband of Belisana, is the Gaulish god of light, with responsibilities also to sheep and cattle.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 12923,
+      "name": "Zephyr",
+      "split": "development",
+      "legacy": {
+        "namesake": "the ancient Greek god of the west wind, Zephyros",
+        "category": "神话人物",
+        "language": "古希腊语",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Zephyros 之名衍生的普通词 zephyr",
+        "category": "神话人物",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": "英语",
+          "earlier_etymology": "古希腊语神名",
+          "transliteration_or_blend": "英语词形 zephyr，追溯至神名 Zephyros。",
+          "status": "有依据的推断"
+        },
+        "evidence_status": {
+          "namesake": "有依据的推断",
+          "category": "有依据的推断",
+          "language": "有依据的推断"
+        },
+        "explanation_zh": "引文明示 zephyr 一词源自古希腊西风神 Zephyros；直接对象可能是该神名，也可能是其衍生词。"
+      },
+      "checks": {
+        "object_correct": false,
+        "category_correct": true,
+        "language_correct": false,
+        "unsupported_confirmed": true
+      },
+      "error_reasons": [
+        "直接命名对象不符或旧对象过于笼统",
+        "语言结论不符或把文化背景当成直接语言",
+        "缺少直接证据却标为已证实"
+      ],
+      "key_quote": "The word zephyr derives from the name of the ancient Greek god of the west wind, Zephyros. The name was suggested by M. Smitherman.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2025,
+      "name": "Nortia",
+      "split": "development",
+      "legacy": {
+        "namesake": "Nortia",
+        "category": "神话人物",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Nortia",
+        "category": "神话人物",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用神名 Nortia。",
+          "status": "有依据的推断"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "有依据的推断"
+        },
+        "explanation_zh": "直接以伊特鲁里亚命运女神 Nortia 命名。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [],
+      "key_quote": "Nortia was the Etruscan goddess of fortune who was worshipped at Volsinii. Each year a nail was driven into the wall of her temple, for the purpose of counting the years. Named by the Minor Planet Names Committee following a suggestion by F. Pilcher.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 7497,
+      "name": "Guangcaishiye",
+      "split": "holdout",
+      "legacy": {
+        "namesake": "光彩事业（扶贫活动）",
+        "category": "事件与概念",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "china-cross-review"
+      },
+      "new_semantic_review": {
+        "namesake": "光彩事业（Glory Project / Guangcai Shiye）",
+        "category": "机构与团体",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": "汉语（推断）",
+          "earlier_etymology": null,
+          "transliteration_or_blend": "Guangcai Shiye 是项目中文名的拉丁字母转写。",
+          "status": "有依据的推断"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "有依据的推断"
+        },
+        "explanation_zh": "直接以中国扶贫项目“光彩事业”命名，不是以项目参与者命名。"
+      },
+      "checks": {
+        "object_correct": false,
+        "category_correct": false,
+        "language_correct": false,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "直接命名对象不符或旧对象过于笼统",
+        "主类别不符",
+        "语言结论不符或把文化背景当成直接语言"
+      ],
+      "key_quote": "Named for the Glory Project (Guangcai Shiye), an open poverty relief activity in China. The project actively assists the poor with training, initiating enterprises, developing resources and carrying out commerce. Its operation promotes traditional Chinese virtues and advances the prospects of the poor.",
+      "sources": [
+        {
+          "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?des=7497&discovery=1&raw-citation=1&no-orbit=1",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 238817,
+      "name": "Titeuf",
+      "split": "development",
+      "legacy": {
+        "namesake": "its teenage hero, created by Swiss cartoonist Philippe Chappuis (b",
+        "category": "文化与艺术",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "漫画《Titeuf》及同名少年主角",
+        "category": "文化与艺术",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "同一专名同时指作品与角色。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "引文同时把 Titeuf 说明为漫画标题和同名主角，须保留两个直接对象。"
+      },
+      "checks": {
+        "object_correct": false,
+        "category_correct": true,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "直接命名对象不符或旧对象过于笼统"
+      ],
+      "key_quote": "Titeuf is the title of a comic strip and the name of its teenage hero, created by Swiss cartoonist Philippe Chappuis (b. 1957), better known as Zep. In the series Zep shows a child's view on adult attitudes and institutions.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 25954,
+      "name": "Trantow",
+      "split": "development",
+      "legacy": {
+        "namesake": "Trantow",
+        "category": "机构与团体",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Donald “Don” Trantow",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用姓氏 Trantow。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接纪念 Donald Trantow；Lowell Observatory 是其支持和服务对象。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": false,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "主类别不符"
+      ],
+      "key_quote": "Donald \"Don\" Trantow (b. 1942) is a long-time supporter of Lowell Observatory, currently serving on the Lowell Advisory Board. He operates a private observatory on Bainbridge Island, Washington. Don shares his love of astronomy with friends, neighbors, school groups and amateur astronomy clubs.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 83464,
+      "name": "Irishmccalla",
+      "split": "holdout",
+      "legacy": {
+        "namesake": "Irishmccalla",
+        "category": "人物纪念",
+        "language": "爱尔兰语",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Nellie Elizabeth “Irish” McCalla",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用艺名/昵称与姓氏中的 Irishmccalla 组合。",
+          "status": "有依据的推断"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "有依据的推断"
+        },
+        "explanation_zh": "直接纪念演员兼艺术家 Irish McCalla；电影和绘画是履历。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": false,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "语言结论不符或把文化背景当成直接语言"
+      ],
+      "key_quote": "Nellie Elizabeth \"Irish\" McCalla (1929-2002) was an American film actress and artist. She produced over 1000 paintings and numerous limited-edition lithographs. She was a member of Woman Artists of the American West. Her art often featured themes from the Old West and the sweet innocence of youth.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 23937,
+      "name": "Delibes",
+      "split": "development",
+      "legacy": {
+        "namesake": "Delibes",
+        "category": "人物纪念",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Léo Delibes",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用姓氏 Delibes。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接纪念作曲家 Léo Delibes；芭蕾和歌剧是其作品。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [],
+      "key_quote": "Léo Delibes (1836-1891) wrote several classical ballets, including Coppelia and Sylvia. He also composed the opera Lakhmé. His works accompanied many observing nights in the control room of the telescope with which this minor planet was discovered.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2200,
+      "name": "Pasadena",
+      "split": "development",
+      "legacy": {
+        "namesake": "a suburb of Los Angeles, California",
+        "category": "机构与团体",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Pasadena 市",
+        "category": "地理地名",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用城市名 Pasadena。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接以加州 Pasadena 市命名；当地天文机构是背景。"
+      },
+      "checks": {
+        "object_correct": false,
+        "category_correct": false,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "直接命名对象不符或旧对象过于笼统",
+        "主类别不符"
+      ],
+      "key_quote": "Named for a suburb of Los Angeles, California. Prominent astronomical institutions in Pasadena are the California Institute of Technology (which operates Palomar Observatory), the Mount Wilson Observatory of the Carnegie Institute of Washington, and the Jet Propulsion Laboratory. Name proposed by E. Bowell.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 8379,
+      "name": "Straczynski",
+      "split": "holdout",
+      "legacy": {
+        "namesake": "Straczynski",
+        "category": "人物纪念",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "J. Michael Straczynski",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用姓氏 Straczynski。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接纪念 J. Michael Straczynski；《Babylon 5》是其创作履历。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [],
+      "key_quote": "Named in honor of J. Michael Straczynski (b. 1954), creator, executive producer, and writer of Babylon 5 , an award-winning science-fiction novel for television that chronicles the story of the last of a series of space stations, the last best hope for peace in the galaxy. Straczynski has been involved in genre television for many years, editing and writing for a number of popular series. He has also published many short stories, an anthology and two fantasy/horror novels. Straczynski's primary criterion for a good science-fiction television series is that it must be good science fiction and good television. With Babylon 5 he succeeded superbly. Name proposed by J. Scotti, W. Bottke and D. Durda. Citation by D. Durda.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4680,
+      "name": "Lohrmann",
+      "split": "development",
+      "legacy": {
+        "namesake": "Wilhelm Gotthelf Lohrmann",
+        "category": "人物纪念",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Wilhelm Gotthelf Lohrmann",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用姓氏 Lohrmann。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接纪念业余天文学家 Lohrmann；以他命名的研究所是背景。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [],
+      "key_quote": "Named for Wilhelm Gotthelf Lohrmann, an amateur astronomer and author of the famous lunar topographic atlas \"Topographie der sichtbaren Mondoberflache\" (1824). Lorhmann was director of the Dresden \"Mathematisch- Physikalischer Salon\". When H. U. Sandig founded the Institute of Geodetical Astronomy at the Dresden University of Technology in 1961, he chose the name of Lohrmann for his new institute, now known as the Lohrmann Observatory.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4102,
+      "name": "Gergana",
+      "split": "development",
+      "legacy": {
+        "namesake": "Gergana Georgieva Gelkova (b. 2000)",
+        "category": "人物纪念",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "single-reading"
+      },
+      "new_semantic_review": {
+        "namesake": "Gergana Georgieva Gelkova；并兼纪念 Georgy 与 Ana",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "Gergana 本名，同时可拆为 Georgy + Ana。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "主对象是发现者的侄孙女 Gergana，同时明确以 Georgy 与 Ana 两个名字的拼接纪念发现者父母。"
+      },
+      "checks": {
+        "object_correct": false,
+        "category_correct": true,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "直接命名对象不符或旧对象过于笼统"
+      ],
+      "key_quote": "Gergana Georgieva Gelkova (b. 2000) is the adorable grandniece of the discoverer. The name also honors the discoverer's parents, combining their first names Georgy and Ana.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2739,
+      "name": "Taguacipa",
+      "split": "holdout",
+      "legacy": {
+        "namesake": "great Deceiver in Inca mythology",
+        "category": "神话人物",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "single-reading"
+      },
+      "new_semantic_review": {
+        "namesake": "Taguacipa",
+        "category": "神话人物",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用神话人物名。",
+          "status": "有依据的推断"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "有依据的推断"
+        },
+        "explanation_zh": "直接以印加神话中的欺骗者 Taguacipa 命名。"
+      },
+      "checks": {
+        "object_correct": false,
+        "category_correct": true,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "直接命名对象不符或旧对象过于笼统"
+      ],
+      "key_quote": "Named for the great Deceiver in Inca mythology. He is the evil dual of the creator of the human race, Viracocha, and turns to evil the good men Viracocha created. The two always traveled in company, and their companionship continues by their being adjacent in the minor planet tables. Named by the Minor Planet Names Committee following a suggestion by F. Pilcher.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 6258,
+      "name": "Rodin",
+      "split": "development",
+      "legacy": {
+        "namesake": "the French sculptor Auguste Rodin (1840–1917)",
+        "category": "人物纪念",
+        "language": "法语",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Auguste Rodin",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用姓氏 Rodin。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接纪念法国雕塑家 Auguste Rodin；作品名只是履历。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": false,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "语言结论不符或把文化背景当成直接语言"
+      ],
+      "key_quote": "Named for the French sculptor Auguste Rodin (1840–1917). In his sculptures Rodin tried to express personal inner feelings with bearing and gestures. He was one of the first sculptors to abandon the classicistic style of Thorvaldsen and Canova. Among his most famous works are The Citizens of Calais, The Kiss and The Thinker.",
+      "sources": [
+        {
+          "url": "http://www.wikidata.org/entity/Q30755",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4077,
+      "name": "Asuka",
+      "split": "development",
+      "legacy": {
+        "namesake": "the Asuka Era, from",
+        "category": "地理地名",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "日本飞鸟时代",
+        "category": "事件与概念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": "日语（推断）",
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用时代名 Asuka。",
+          "status": "有依据的推断"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "有依据的推断"
+        },
+        "explanation_zh": "直接以日本历史上的飞鸟时代命名；飞鸟地区和当时首都位置是名称背景。"
+      },
+      "checks": {
+        "object_correct": false,
+        "category_correct": false,
+        "language_correct": false,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "直接命名对象不符或旧对象过于笼统",
+        "主类别不符",
+        "语言结论不符或把文化背景当成直接语言"
+      ],
+      "key_quote": "Named for the Asuka Era, from the fifth and sixth centuries, when the capital was in the Asuka area in the central part of Japan.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4253,
+      "name": "Märker",
+      "split": "holdout",
+      "legacy": {
+        "namesake": "Wolfgang Märker, owner and director of",
+        "category": "人物纪念",
+        "language": "德语",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Wolfgang Märker",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用姓氏 Märker。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接纪念 Wolfgang Märker；水泥厂和 Ries 撞击坑是事迹背景。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": false,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "语言结论不符或把文化背景当成直接语言"
+      ],
+      "key_quote": "Named after Wolfgang Märker, owner and director of the Märker cement factory at Harburg, located on the edge of the Ries impact crater, Germany. Märker and his forebears have maintained a long tradition of support for geological research in one of the world's best studied impact craters. Märker's responsible interest in the Ries geology and his involvement in the production of special cement from local impact breccias has kept quarries in operation that have yielded invaluable information about the Ries crater. This has been of fundamental importance for research opportunities in the field of impact cratering. Citation provided by Dieter Stoffler at the request of the discoverers.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3187,
+      "name": "Dalian",
+      "split": "development",
+      "legacy": {
+        "namesake": "大连",
+        "category": "地理地名",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "china-cross-review"
+      },
+      "new_semantic_review": {
+        "namesake": "大连市",
+        "category": "地理地名",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": "汉语（推断）",
+          "earlier_etymology": null,
+          "transliteration_or_blend": "Dalian 为城市名的拉丁字母形式。",
+          "status": "有依据的推断"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "有依据的推断"
+        },
+        "explanation_zh": "直接以中国东北城市大连命名。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": false,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "语言结论不符或把文化背景当成直接语言"
+      ],
+      "key_quote": "Named for the city in northeastern China, located on the southern tip of the Liao Dong peninsula. A center for industry, technology and education, Dalian is a port city and a tourist center.",
+      "sources": [
+        {
+          "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?des=3187&discovery=1&raw-citation=1&no-orbit=1",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 594913,
+      "name": "'Ayló'chaxnim",
+      "split": "development",
+      "legacy": {
+        "namesake": "'Ayló'chaxnim",
+        "category": "地理地名",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Luiseño 语短语 ‘Venus Girl’",
+        "category": "事件与概念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": "Luiseño 语",
+          "earlier_etymology": null,
+          "transliteration_or_blend": "原住民语言短语，含特殊拼写符号。",
+          "status": "直接证据支持"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "直接证据支持"
+        },
+        "explanation_zh": "直接采用意为“金星女孩”的 Luiseño 语名称，寓意其轨道完全位于金星轨道内。"
+      },
+      "checks": {
+        "object_correct": false,
+        "category_correct": false,
+        "language_correct": false,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "直接命名对象不符或旧对象过于笼统",
+        "主类别不符",
+        "语言结论不符或把文化背景当成直接语言"
+      ],
+      "key_quote": "The name 'Ayló'chaxnim means “Venus Girl” in the language of the Pauma Band of Luiseño Indians whose ancestral lands included Palomar Mountain. It refers to this object being the first discovered with an orbit contained entirely within the orbit of Venus.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 299792,
+      "name": "Celeritas",
+      "split": "holdout",
+      "legacy": {
+        "namesake": "Celeritas",
+        "category": "科学与技术",
+        "language": "拉丁语",
+        "status": "已证实",
+        "method": "single-reading"
+      },
+      "new_semantic_review": {
+        "namesake": "拉丁词 celeritas（速度），关联真空光速 c",
+        "category": "科学与技术",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": "拉丁语",
+          "earlier_etymology": null,
+          "transliteration_or_blend": "拉丁普通词 celeritas。",
+          "status": "直接证据支持"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "直接证据支持"
+        },
+        "explanation_zh": "名称直接采用意为“速度”的拉丁词 celeritas，并以编号和字母 c 关联真空光速。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [],
+      "key_quote": "The speed of light in a vacuum, commonly denoted c, is a universal physical constant that is equal to 299,792,458 meters per second. The word “celeritas” means “speed” in Latin.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 189011,
+      "name": "Ogmios",
+      "split": "development",
+      "legacy": {
+        "namesake": "Ogmios",
+        "category": "神话人物",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "single-reading"
+      },
+      "new_semantic_review": {
+        "namesake": "Ogmios",
+        "category": "神话人物",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用神名 Ogmios。",
+          "status": "有依据的推断"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "有依据的推断"
+        },
+        "explanation_zh": "直接以凯尔特神祇 Ogmios 命名。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [],
+      "key_quote": "Ogmios is the Celtic patron god of scholars and the personification of eloquence and persuasiveness. Inventor of the runic language of the Druids, he escorted souls on their journey to the afterlife. He is represented as an old man, with a bald head and dressed in a lion skin.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 14566,
+      "name": "Hōkūleʻa",
+      "split": "development",
+      "legacy": {
+        "namesake": "Hōkūleʻa",
+        "category": "文化与艺术",
+        "language": "夏威夷语",
+        "status": "较可信",
+        "method": "single-reading"
+      },
+      "new_semantic_review": {
+        "namesake": "夏威夷语 Hōkūleʻa（大角星）；兼指同名双体航海独木舟",
+        "category": "文化与艺术",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": "夏威夷语",
+          "earlier_etymology": null,
+          "transliteration_or_blend": "夏威夷语词 Hōkūleʻa，含变音符号。",
+          "status": "直接证据支持"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "直接证据支持"
+        },
+        "explanation_zh": "引文同时给出夏威夷语星名含义和同名传统航海独木舟，两个关联均须保留。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [],
+      "key_quote": "Hōkūleʻa is the Hawaiian word for the star Arcturus. It is also the name of a double-hulled sailing canoe used to retrace ancient ocean crossings of the ancestral Hawaiians, who navigated using stellar observations.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 61344,
+      "name": "Jicakyoryokutai",
+      "split": "holdout",
+      "legacy": {
+        "namesake": "the volunteer corps of the Japan International Cooperation Agency, which started in 1965",
+        "category": "机构与团体",
+        "language": "日语",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "JICA 志愿队（Jicakyoryokutai）",
+        "category": "机构与团体",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": "日语",
+          "earlier_etymology": null,
+          "transliteration_or_blend": "引文明示 Jicakyoryokutai 意为 JICA volunteer。",
+          "status": "直接证据支持"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "直接证据支持"
+        },
+        "explanation_zh": "直接以日本国际协力机构的志愿队命名。"
+      },
+      "checks": {
+        "object_correct": false,
+        "category_correct": true,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "直接命名对象不符或旧对象过于笼统"
+      ],
+      "key_quote": "Jicakyoryokutai, which means “Jica volunteer” in Japanese, is the name of the volunteer corps of the Japan International Cooperation Agency, which started in 1965. It has been engaged in a wide variety of volunteer activities in developing countries to assist in the development of each country.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 18286,
+      "name": "Kneipp",
+      "split": "development",
+      "legacy": {
+        "namesake": "Kneipp",
+        "category": "人物纪念",
+        "language": "德语",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Sebastian Kneipp",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用姓氏 Kneipp。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接纪念德国神父和自然疗法倡导者 Sebastian Kneipp；其论文语言不是名称语言证据。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": false,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "语言结论不符或把文化背景当成直接语言"
+      ],
+      "key_quote": "German priest Sebastian Kneipp (1821-1897), skilled in the art of healing, introduced manifold applications of cold and warm water and suggested that a healthy way of living conformed to nature. His papers were translated into many languages and were an essential influence on modern physical therapeutics and balneology.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 348239,
+      "name": "Societàdante",
+      "split": "development",
+      "legacy": {
+        "namesake": "Dante Alighieri (1265-1321)",
+        "category": "人物纪念",
+        "language": "意大利语",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Società Dante Alighieri 协会",
+        "category": "机构与团体",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": "意大利语（推断）",
+          "earlier_etymology": null,
+          "transliteration_or_blend": "缩短采用协会名称 Società Dante。",
+          "status": "有依据的推断"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "有依据的推断"
+        },
+        "explanation_zh": "直接以推广意大利文化与语言的 Società Dante Alighieri 协会命名；Dante 是该协会名称的来源而非本小行星直接纪念对象。"
+      },
+      "checks": {
+        "object_correct": false,
+        "category_correct": false,
+        "language_correct": false,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "直接命名对象不符或旧对象过于笼统",
+        "主类别不符",
+        "语言结论不符或把文化背景当成直接语言"
+      ],
+      "key_quote": "The Società Dante Alighieri is a society that promotes Italian culture and language around the world. It was founded in July 1889 and named after Dante Alighieri (1265-1321), a major Italian poet of the Middle Ages.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 52271,
+      "name": "Lecorbusier",
+      "split": "holdout",
+      "legacy": {
+        "namesake": "Lecorbusier",
+        "category": "人物纪念",
+        "language": "法语",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Le Corbusier",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用职业名 Le Corbusier 的合写形式。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接纪念建筑师和城市规划师 Le Corbusier；城市规划是职业领域。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": false,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "语言结论不符或把文化背景当成直接语言"
+      ],
+      "key_quote": "Swiss-French Le Corbusier (1887-1965) was one of the most influential architects and city planners of the modern age. In his numerous writings he presented his new ideas and conceptions of form.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 724932,
+      "name": "Pozniakas",
+      "split": "development",
+      "legacy": {
+        "namesake": "Pozniakas",
+        "category": "人物纪念",
+        "language": "西班牙语",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Danas Pozniakas",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用姓氏 Pozniakas。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接纪念立陶宛拳击运动员 Danas Pozniakas；比赛城市是履历。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": false,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "语言结论不符或把文化背景当成直接语言"
+      ],
+      "key_quote": "Danas Pozniakas (1939–2005) was a Lithuanian heavyweight boxer and Olympic champion. He won the gold medal at the 1968 Mexico City Summer Olympics. Pozniakas was also a two-time European champion and a prominent figure in international boxing during the 1960s. Pozniakas is remembered as one of Lithuania’s greatest boxers of all time.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3083,
+      "name": "OAFA",
+      "split": "development",
+      "legacy": {
+        "namesake": "the Observatorio Astronomico Felix Aguilar, established on 1953 Sept",
+        "category": "人物纪念",
+        "language": "西班牙语",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Observatorio Astronómico Félix Aguilar（OAFA）",
+        "category": "机构与团体",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": "西班牙语（推断）",
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用天文台西班牙语名的首字母缩写 OAFA。",
+          "status": "有依据的推断"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "有依据的推断"
+        },
+        "explanation_zh": "直接纪念 OAFA 天文台；大学、省份和分站为背景。"
+      },
+      "checks": {
+        "object_correct": false,
+        "category_correct": false,
+        "language_correct": false,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "直接命名对象不符或旧对象过于笼统",
+        "主类别不符",
+        "语言结论不符或把文化背景当成直接语言"
+      ],
+      "key_quote": "Named in honor of the Observatorio Astronomico Felix Aguilar, established on 1953 Sept. 28 under the auspices of the National San Juan University in San Juan province, Argentina. OAFA has made important contributions to astronomy in the areas of meridian and extrameridian astrometry. Since 1974 the observing station at El Leoncito, operated in collaboration with Yale University and now known as the Dr. Carlos U. Cesco Observatory, has been a branch of OAFA.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 13126,
+      "name": "Calbuco",
+      "split": "holdout",
+      "legacy": {
+        "namesake": "Calbuco",
+        "category": "地理地名",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Calbuco 火山",
+        "category": "地理地名",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用火山地名 Calbuco。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接以智利南部 Calbuco 层状火山命名；2015 年喷发是背景事件。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [],
+      "key_quote": "Calbuco is a strato volcano in southern Chile, southeast of Lake Llanquihue. On 2015 April 22 the volcano, after having lain dormant for decades, erupted twice in the space of a few hours, spewing ash and lava all over the sparsely-populated mountainous area.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 10125,
+      "name": "Stenkyrka",
+      "split": "development",
+      "legacy": {
+        "namesake": "Stenkyrka",
+        "category": "地理地名",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Stenkyrka 教区",
+        "category": "地理地名",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用教区地名 Stenkyrka。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接以 Gotland 的 Stenkyrka 海岸教区命名；教堂及墓碑是背景。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [],
+      "key_quote": "Stenkyrka, a coastal parish on Gotland, hosts one of the largest church towers on the island. In the church can be found the oldest dated gravestone on the island, from the year 1200.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 7788,
+      "name": "Tsukuba",
+      "split": "development",
+      "legacy": {
+        "namesake": "the city located in",
+        "category": "地理地名",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "筑波市（Tsukuba）",
+        "category": "地理地名",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": "日语（推断）",
+          "earlier_etymology": null,
+          "transliteration_or_blend": "城市名 Tsukuba 的拉丁字母形式。",
+          "status": "有依据的推断"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "有依据的推断"
+        },
+        "explanation_zh": "直接以筑波市命名；筑波大学与实验室是城市背景。"
+      },
+      "checks": {
+        "object_correct": false,
+        "category_correct": true,
+        "language_correct": false,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "直接命名对象不符或旧对象过于笼统",
+        "语言结论不符或把文化背景当成直接语言"
+      ],
+      "key_quote": "Named for the city located in the southwest of Ibaraki prefecture. Originally a region of pastoral farms at the foot of Mt. Tsukuba, it dramatically changed with the establishment in 1973 of the University of Tsukuba, from which the discoverer graduated. The city is now also home to 32 national laboratories and is known as the `academic capital' of Japan.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2078,
+      "name": "Nanking",
+      "split": "holdout",
+      "legacy": {
+        "namesake": "南京",
+        "category": "地理地名",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "china-cross-review"
+      },
+      "new_semantic_review": {
+        "namesake": "南京市（Nanking）",
+        "category": "地理地名",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": "汉语（推断）",
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用旧式拉丁字母地名形式 Nanking。",
+          "status": "有依据的推断"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "有依据的推断"
+        },
+        "explanation_zh": "直接以南京市命名；紫金山天文台位于其郊外只是背景。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": false,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "语言结论不符或把文化背景当成直接语言"
+      ],
+      "key_quote": "Named for the city on whose outskirts the Purple Mountain Observatory is located. On the southern bank of the Yangtze River in central eastern China, Nanking served as China's capital during several imperial periods prior to the 15th century. It is the capital of Kiansu province of the People's Republic today.",
+      "sources": [
+        {
+          "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?des=2078&discovery=1&raw-citation=1&no-orbit=1",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 13433,
+      "name": "Phelps",
+      "split": "development",
+      "legacy": {
+        "namesake": "Phelps",
+        "category": "人物纪念",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Kels Gordon Phelps",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用姓氏 Phelps。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接纪念学生 Kels Gordon Phelps；学校和竞赛是背景。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [],
+      "key_quote": "Kels Gordon Phelps (b. 1988) is a finalist in the 2002 Discovery Channel Young Scientist Challenge (DCYSC), a middle school science competition, for his biochemistry, medicine, health, and microbiology project. He attends the East Middle School, Butte, Montana.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 15407,
+      "name": "Udakiyoo",
+      "split": "development",
+      "legacy": {
+        "namesake": "Udakiyoo",
+        "category": "人物纪念",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Kiyoo Uda",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "由姓氏 Uda 与名字 Kiyoo 的拉丁字母形式拼接。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接纪念陶艺家和业余天文学家 Kiyoo Uda。"
+      },
+      "checks": {
+        "object_correct": false,
+        "category_correct": true,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "直接命名对象不符或旧对象过于笼统"
+      ],
+      "key_quote": "Kiyoo Uda (1959-2009) was a potter at Shigaraki-ware and an amateur astronomer. He observed meteors, variable stars and occultations enthusiastically and made great contributions to astronomical popularization in Shiga prefecture.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 15922,
+      "name": "Masajisaito",
+      "split": "holdout",
+      "legacy": {
+        "namesake": "Masajisaito",
+        "category": "人物纪念",
+        "language": "日语",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Masaji Saito",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "名字与姓氏的拉丁字母形式拼接。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接纪念业余天文学家 Masaji Saito。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": false,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "语言结论不符或把文化背景当成直接语言"
+      ],
+      "key_quote": "Amateur astronomer Masaji Saito (b. 1955) makes his living constructing and restoring traditional Japanese structures, shrines and temples. Active in astronomical education and popularization in his native area, he is also a free-lance photographer.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 33376,
+      "name": "Medi",
+      "split": "development",
+      "legacy": {
+        "namesake": "Medi",
+        "category": "人物纪念",
+        "language": "意大利语",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Enrico Medi",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用姓氏 Medi。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接纪念物理学家 Enrico Medi；研究机构和职务是履历。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": false,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "语言结论不符或把文化背景当成直接语言"
+      ],
+      "key_quote": "Enrico Medi (1911-1974), a distinguished Italian physicist who studied under Fermi and held university positions in Palermo and Rome, was director of the National Institute of Geophysics, vice president of EURATOM and a great popularizer of scientific knowledge for the sake of humanity.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 303648,
+      "name": "Mikszáth",
+      "split": "development",
+      "legacy": {
+        "namesake": "Mikszáth",
+        "category": "人物纪念",
+        "language": "匈牙利语",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Kálmán Mikszáth",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用姓氏 Mikszáth。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接纪念匈牙利作家 Kálmán Mikszáth；小说内容是履历。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": false,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "语言结论不符或把文化背景当成直接语言"
+      ],
+      "key_quote": "Kálmán Mikszáth (1847-1910) was a Hungarian novelist and journalist, whose novels contained social commentary, satire and humorous anecdotes. His early stories were based on the lives of peasants and artisans. His later stories became increasingly critical of the aristocracy and the burden they placed on Hungarian society.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 12158,
+      "name": "Tape",
+      "split": "holdout",
+      "legacy": {
+        "namesake": "Tape",
+        "category": "人物纪念",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Walter Tape",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用姓氏 Tape。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接纪念数学家 Walter Tape；书名和研究主题是履历。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [],
+      "key_quote": "Walter Tape (b. 1941) is an Alaskan mathematician. With his book Atmospheric halos he made an outstanding contribution to the popularization of these beautiful phenomena. The name was suggested by G. P. Können and M. Drummen.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 12446,
+      "name": "Juliabryant",
+      "split": "development",
+      "legacy": {
+        "namesake": "Australian astrophysicist Julia Bryant (b. 1971)",
+        "category": "人物纪念",
+        "language": "英语",
+        "status": "已证实",
+        "method": "expert-override"
+      },
+      "new_semantic_review": {
+        "namesake": "Julia Bryant",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "名字与姓氏拼接为 Juliabryant。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接纪念天体物理学家 Julia Bryant。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": false,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "语言结论不符或把文化背景当成直接语言"
+      ],
+      "key_quote": "Australian astrophysicist Julia Bryant (b. 1971) is recognized for her past, present and future contributions to science, family and friendship.",
+      "sources": [
+        {
+          "url": "https://minorplanetcenter.net/iau/lists/MPNames.html",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 24533,
+      "name": "Kokhirova",
+      "split": "development",
+      "legacy": {
+        "namesake": "Kokhirova",
+        "category": "机构与团体",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Gulchekhra I. Kokhirova",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用姓氏 Kokhirova。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接纪念科学家 Kokhirova；流星事件是其研究数据。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": false,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "主类别不符"
+      ],
+      "key_quote": "Gulchekhra I. Kokhirova (b. 1962) is a scientist at the Institute of Astrophysics of the Academy of Sciences of the Republic of Tajikistan. She has operated a fireball network responsible for determining the radiants, velocities and orbits for more than 200 events.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 20030,
+      "name": "Bawtenheimer",
+      "split": "holdout",
+      "legacy": {
+        "namesake": "Bawtenheimer",
+        "category": "人物纪念",
+        "language": "英语",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Daniel C. Bawtenheimer",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用姓氏 Bawtenheimer。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接纪念加拿大业余天文学家 Bawtenheimer；组织和活动是履历。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": false,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "语言结论不符或把文化背景当成直接语言"
+      ],
+      "key_quote": "Daniel C. Bawtenheimer (1900–1981) was a Canadian amateur astronomer who helped found the RASC Windsor Centre in 1944, serving as the first Secretary and then President in 1948–1949 and 1955. He built a 0.25-m telescope, hosted club events annually at his backyard observatory, inspired a generation of young enthusiasts and won the RASC Service Award in 1965.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3855,
+      "name": "Pasasymphonia",
+      "split": "development",
+      "legacy": {
+        "namesake": "the Pasadena Symphony, now celebrating its 60th anniversary",
+        "category": "人物纪念",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Pasadena Symphony",
+        "category": "机构与团体",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "Pasadena 与 symphonia 的组合式专名。",
+          "status": "有依据的推断"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "有依据的推断"
+        },
+        "explanation_zh": "直接纪念 Pasadena Symphony 乐团；60 周年是命名时机而非对象。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": false,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "主类别不符"
+      ],
+      "key_quote": "Named in honor of the Pasadena Symphony, now celebrating its 60th anniversary. The orchestra has brought artistic recognition to honor the community. Under the brilliant musical direction of Maestro Jorge Mester, the symphony has won nationwide acclaim as an ensemble of outstanding musicians dedicated to the performance of a richly diverse repertoire. Name suggested by Edith Roberts and endorsed by the discoverer.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 1768,
+      "name": "Appenzella",
+      "split": "development",
+      "legacy": {
+        "namesake": "the Swiss Canton of Appenzell, on",
+        "category": "地理地名",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "瑞士 Appenzell 州",
+        "category": "地理地名",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "由 Appenzell 形成 Appenzella。",
+          "status": "有依据的推断"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "有依据的推断"
+        },
+        "explanation_zh": "直接纪念 Appenzell 州；学校 150 周年只是命名时机。"
+      },
+      "checks": {
+        "object_correct": false,
+        "category_correct": true,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "直接命名对象不符或旧对象过于笼统"
+      ],
+      "key_quote": "Appenzella, named by the discoverer in honor of the Swiss Canton of Appenzell, on the occasion of the 150th anniversary of the Kantonsschule Trogen (Appenzell-Ausserrhoden).",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 19183,
+      "name": "Amati",
+      "split": "holdout",
+      "legacy": {
+        "namesake": "Amati",
+        "category": "人物纪念",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Amati 制琴家族",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用家族姓氏 Amati。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接纪念 Amati 制琴家族，不能只保留 Niccolò Amati 一人。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [],
+      "key_quote": "The Amati family of violin makers worked in Cremona in the sixteenth and seventeenth centuries, establishing the renowned \"Cremoneser School\". The best known member was Niccolo Amati (1596-1684), the teacher of Guarneri and Stradivari. The Amatis created a type of violin that is still effective today.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 249516,
+      "name": "Aretha",
+      "split": "development",
+      "legacy": {
+        "namesake": "Aretha Franklin",
+        "category": "人物纪念",
+        "language": "英语",
+        "status": "已证实",
+        "method": "single-reading"
+      },
+      "new_semantic_review": {
+        "namesake": "Aretha Franklin",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用名字 Aretha。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接纪念歌手 Aretha Franklin；歌曲和奖项是履历。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": false,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [
+        "语言结论不符或把文化背景当成直接语言"
+      ],
+      "key_quote": "Aretha Franklin (b. 1942) is an American singer known as the Queen of Soul who has won 17 Grammy Awards and has influenced countless singers. She recorded such hits as \"Respect\", \"Chain of Fools\" and \"Think\". She was awarded the Presidential Medal of Freedom in 2005.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4130,
+      "name": "Ramanujan",
+      "split": "development",
+      "legacy": {
+        "namesake": "Srinivasa Ramanujan (1887-1920)",
+        "category": "人物纪念",
+        "language": "无法确定",
+        "status": "已证实",
+        "method": "blind-agreement"
+      },
+      "new_semantic_review": {
+        "namesake": "Srinivasa Ramanujan",
+        "category": "人物纪念",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "采用姓氏 Ramanujan。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "直接证据支持",
+          "category": "直接证据支持",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "直接纪念数学家 Srinivasa Ramanujan；数学理论是履历。"
+      },
+      "checks": {
+        "object_correct": true,
+        "category_correct": true,
+        "language_correct": true,
+        "unsupported_confirmed": false
+      },
+      "error_reasons": [],
+      "key_quote": "Named in memory of Srinivasa Ramanujan (1887-1920), the Indian mathematical genius who has been classed with Euler and Jacobi and is regarded as one of the truly great algorists in the history of mathematics. His work on the theory of partitions, done in Cambridge in collaboration with Hardy, won him worldwide recognition, and he became the first Indian mathematician to be elected a fellow of the Royal Society. The Hardy-Ramanujan theory led to the circle method, which is today one of the most powerful tools in analytic number theory. Ramanujan gave an analytic expression for pi that has been used on powerful digital computers to generate accurate values to seventeen million decimal places. Terminally ill, he returned to India in 1919 and spent his last year in Madras on further mathematical investigations, which he recorded in a notebook. This notebook was subsequently lost, eventually to be retrieved as it was about to be incinerated in Cambridge following the death of the mathematician Watson. G. E. Andrews resurrected the notebook in 1976 and by making it available for wide study caused a revival of interest in Ramanujan's work. Citation prepared by D. C. V. Mallik.",
+      "sources": [
+        {
+          "url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+          "authority": "MPC/WGSBN/JPL citation embedded in local catalog",
+          "accessed_in_this_review": false,
+          "material_actually_read": "catalog-embedded citation",
+          "supports": [
+            "direct_namesake",
+            "object_type",
+            "primary_category"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 1,
+      "name": "Ceres",
+      "split": "holdout",
+      "legacy": {
+        "namesake": "Ceres",
+        "category": "神话人物",
+        "language": "拉丁语",
+        "status": "已证实",
+        "method": "curated-convention"
+      },
+      "new_semantic_review": {
+        "namesake": null,
+        "category": "来源未考证",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "名称构成待权威命名史来源核验。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "尚无法确定",
+          "category": "尚无法确定",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "盲审包没有正式命名引文，不能仅凭熟知候选把命名关系写成已核验。"
+      },
+      "checks": {
+        "object_correct": null,
+        "category_correct": false,
+        "language_correct": false,
+        "unsupported_confirmed": true
+      },
+      "error_reasons": [
+        "主类别不符",
+        "语言结论不符或把文化背景当成直接语言",
+        "缺少直接证据却标为已证实"
+      ],
+      "key_quote": null,
+      "sources": [
+        {
+          "url": null,
+          "authority": "none in blind packet",
+          "accessed_in_this_review": false,
+          "material_actually_read": "no citation",
+          "supports": []
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "name": "Pallas",
+      "split": "development",
+      "legacy": {
+        "namesake": "Pallas",
+        "category": "神话人物",
+        "language": "古希腊语",
+        "status": "已证实",
+        "method": "curated-convention"
+      },
+      "new_semantic_review": {
+        "namesake": null,
+        "category": "来源未考证",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "名称构成待权威命名史来源核验。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "尚无法确定",
+          "category": "尚无法确定",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "盲审包没有正式命名引文，参考答案保留争议而不强设唯一对象。"
+      },
+      "checks": {
+        "object_correct": null,
+        "category_correct": false,
+        "language_correct": false,
+        "unsupported_confirmed": true
+      },
+      "error_reasons": [
+        "主类别不符",
+        "语言结论不符或把文化背景当成直接语言",
+        "缺少直接证据却标为已证实"
+      ],
+      "key_quote": null,
+      "sources": [
+        {
+          "url": null,
+          "authority": "none in blind packet",
+          "accessed_in_this_review": false,
+          "material_actually_read": "no citation",
+          "supports": []
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "name": "Juno",
+      "split": "development",
+      "legacy": {
+        "namesake": "Juno",
+        "category": "神话人物",
+        "language": "拉丁语",
+        "status": "已证实",
+        "method": "curated-convention"
+      },
+      "new_semantic_review": {
+        "namesake": null,
+        "category": "来源未考证",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "名称构成待权威命名史来源核验。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "尚无法确定",
+          "category": "尚无法确定",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "盲审包没有正式命名引文，不能把传统对应当作本轮已访问证据。"
+      },
+      "checks": {
+        "object_correct": null,
+        "category_correct": false,
+        "language_correct": false,
+        "unsupported_confirmed": true
+      },
+      "error_reasons": [
+        "主类别不符",
+        "语言结论不符或把文化背景当成直接语言",
+        "缺少直接证据却标为已证实"
+      ],
+      "key_quote": null,
+      "sources": [
+        {
+          "url": null,
+          "authority": "none in blind packet",
+          "accessed_in_this_review": false,
+          "material_actually_read": "no citation",
+          "supports": []
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "name": "Vesta",
+      "split": "holdout",
+      "legacy": {
+        "namesake": "Vesta",
+        "category": "神话人物",
+        "language": "拉丁语",
+        "status": "已证实",
+        "method": "curated-convention"
+      },
+      "new_semantic_review": {
+        "namesake": null,
+        "category": "来源未考证",
+        "language": {
+          "namesake_context": null,
+          "direct_name_form": null,
+          "earlier_etymology": null,
+          "transliteration_or_blend": "名称构成待权威命名史来源核验。",
+          "status": "尚无法确定"
+        },
+        "evidence_status": {
+          "namesake": "尚无法确定",
+          "category": "尚无法确定",
+          "language": "尚无法确定"
+        },
+        "explanation_zh": "盲审包没有正式命名引文，不能把传统对应当作本轮已访问证据。"
+      },
+      "checks": {
+        "object_correct": null,
+        "category_correct": false,
+        "language_correct": false,
+        "unsupported_confirmed": true
+      },
+      "error_reasons": [
+        "主类别不符",
+        "语言结论不符或把文化背景当成直接语言",
+        "缺少直接证据却标为已证实"
+      ],
+      "key_quote": null,
+      "sources": [
+        {
+          "url": null,
+          "authority": "none in blind packet",
+          "accessed_in_this_review": false,
+          "material_actually_read": "no citation",
+          "supports": []
+        }
+      ]
+    }
+  ]
+}

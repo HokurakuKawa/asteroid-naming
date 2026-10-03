@@ -17,7 +17,7 @@ class FinalCatalogTests(unittest.TestCase):
         self.assertEqual(len(self.payload["items"]), 26522)
         categories = {
             "人物纪念", "地理地名", "机构与团体", "科学与技术", "文化与艺术",
-            "自然与生物", "事件与概念", "神话人物", "神话与宗教", "来源未考证",
+            "自然与生物", "事件与概念", "神话人物", "神话与宗教", "其他", "来源未考证",
         }
         statuses = {
             "已证实", "高度可信", "较可信", "最佳推断", "低置信度推测", "来源未考证", "双重来源",
@@ -63,6 +63,8 @@ class FinalCatalogTests(unittest.TestCase):
             847420: "机构与团体",
             875129: "机构与团体",
             858332: "地理地名",
+            1125: "地理地名",
+            469219: "其他",
         }
         for number, category in expected.items():
             self.assertEqual(self.by_number[number]["reason"], category)

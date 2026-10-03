@@ -20589,24 +20589,25 @@
   {
     "n": 469219,
     "namesake": "Kamoʻoalewa",
-    "namesake_type": "尚无法确定的命名对象",
-    "category": "来源未考证",
+    "namesake_type": "未细分的其他命名对象",
+    "category": "其他",
     "decisive_evidence": "(469219) Kamoʻoalewa = 2016 HO3",
-    "reason_zh": "现有内容只给出编号与临时编号的对应关系，没有说明名称源自谁或什么，因此弃权并保留“来源未考证”。",
+    "reason_zh": "按用户人工校正归入“其他”。现有命名引文只给出 Kamoʻoalewa 与临时编号 2016 HO3 的对应关系，仍不足以进一步细分命名对象，因此保留低置信度推测标记。",
     "source_url": "https://ssd-api.jpl.nasa.gov/sbdb.api?des=469219&discovery=1&raw-citation=1&no-orbit=1",
     "evidence_grade": "E0",
     "alternatives": [
       {
         "category": "事件与概念",
-        "reason": "名称可能具有夏威夷语词义，但当前证据包没有词义或命名关系，不能据此归类。"
+        "reason": "名称可能具有夏威夷语词义，但当前证据包没有词义或命名关系，暂不采用该细分类。"
       }
     ],
     "ambiguity_flags": [
-      "citation-without-origin"
+      "citation-without-origin",
+      "用户人工校正为其他"
     ],
-    "confidence": 20,
-    "status": "来源未考证",
-    "abstained": true
+    "confidence": 49,
+    "status": "低置信度推测",
+    "abstained": false
   },
   {
     "n": 471926,

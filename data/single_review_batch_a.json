@@ -10312,27 +10312,25 @@
   },
   {
     "n": 1125,
-    "namesake": "无法从现有材料确定",
-    "namesake_type": "无法确定",
-    "category": "来源未考证",
+    "namesake": "中国（China）",
+    "namesake_type": "现实地理对象、国家",
+    "category": "地理地名",
     "decisive_evidence": "中华星",
-    "reason_zh": "现有资料只说明发现或中国关联，未说明名称具体源自谁或什么，无法形成可核验的命名对象候选。",
+    "reason_zh": "名称 China 直接指向国家中国；结合中文辅助索引中的“中华星”及编号精确匹配，按人工校正归入“地理地名”。现有 MPC 数据未附正式命名引文，因此不提升为已证实。",
     "source_url": "https://ssd-api.jpl.nasa.gov/sbdb.api?des=1125&discovery=1&raw-citation=1&no-orbit=1",
-    "evidence_grade": "E0",
+    "evidence_grade": "E2",
     "alternatives": [
       {
-        "category": "人物纪念",
-        "reason": "名称外形或历史语境可以产生候选，但没有证据足以采用。"
+        "category": "事件与概念",
+        "reason": "China 也可被理解为国家概念，但本库按直接指向的现实国家归入地理地名。"
       }
     ],
     "ambiguity_flags": [
-      "辅助说明未指出具体命名对象",
-      "没有形成可核验的命名对象候选",
-      "现有材料没有给出可核验的命名对象"
+      "缺少正式 MPC 命名引文，仅有名称、编号匹配与中文辅助索引"
     ],
-    "confidence": 20,
-    "status": "来源未考证",
-    "abstained": true
+    "confidence": 79,
+    "status": "较可信",
+    "abstained": false
   },
   {
     "n": 1127,

@@ -37,6 +37,14 @@ python -m http.server 8000 --directory site
 python scripts/export_static_catalog.py path\to\asteroids.sqlite3 --output site/data/catalog.json
 ```
 
+## 名称来源语言重分类
+
+语言字段按“小行星名称本身源自哪种语言”归类，人名、姓氏、地名、机构名和普通词均纳入。正式引文明示语言时优先采用；否则可依据神话传统或命名对象的文化语言作带置信度的推定。引文本身使用英语并不代表名称源自英语，证据不足的记录明确标为“无法确定”。
+
+```powershell
+python scripts/reclassify_name_languages.py
+```
+
 ## 名称来源与神话人物分类
 
 在独立的数据增强步骤中，为每条记录写入名称来源、判定依据、置信度和复核状态，并把神话、传说或宗教叙事中具有身份的个体归入“神话人物”：
@@ -45,21 +53,26 @@ python scripts/export_static_catalog.py path\to\asteroids.sqlite3 --output site/
 python scripts/enrich_name_origins.py site/data/catalog.json
 ```
 
-## 全库专家复核
+## 分类流程状态与验收
 
-当前目录中的静态数据已经过全库复核。两套独立规则只读取原始证据包，不读取旧分类；两者在命名对象、实体类型和类别上一致时直接通过，否则进入裁决。专项专家覆盖了 1,674 条有正式引文但旧分类器未理解的记录，以及 417 条 1–1000 号的早期无引文记录。
+当前目录中的全库分类是旧版结果，**不能视为已经完成全库语义研究**。历史脚本
+`expert_review_all_names.py` 中的两个 profile 都是关键词/正则规则函数，不是专家或独立
+Agent；脚本还可能继承旧类别，并曾由启发式分数自动生成“已证实”状态。该脚本现在默认
+拒绝运行，只能显式确认后用于候选生成或回归比较。
 
-重新构建时使用：
+改进流程先建立 60 条盲审评测（40 条开发集、20 条留出集），分别验收命名对象、类别、
+语言以及“无直接依据却标为已证实”的情况。详细协议见
+[`docs/classification-review-protocol.md`](docs/classification-review-protocol.md)。
 
 ```powershell
-python scripts/expert_review_all_names.py `
-  --catalog site/data/catalog.json `
-  --override data/expert_citation_overrides.json `
-  --override data/expert_historical_overrides.json `
-  --override data/china_name_overrides.json
+python scripts/build_blind_evaluation.py
+python scripts/build_reference_answers.py
+python scripts/audit_classification_pipeline.py
+python scripts/compare_evaluation.py
 ```
 
-`cs` 是 20–99 的 Agent 判断可信度分，不是统计概率。低证据记录会显示“最佳推断”或“低置信度推测”，并保留备选解释；连候选命名对象也无法形成时才使用“来源未考证”。网站运行时仍只读取本地 JSON，不在线查询外部接口。
+评测新结果位于 `data/evaluation/`，不会覆盖 `site/data/catalog.json`。旧字段 `cs` 仅是历史
+启发式分数，不是统计概率，也不能单独推出“已证实”。
 
 ## 中国相关名称交叉复核
 
@@ -70,7 +83,9 @@ python scripts/review_china_names.py
 python scripts/apply_china_review.py
 ```
 
-复核结果保存在 `data/china_name_overrides.json`，并可作为最后一个覆盖层传给 `expert_review_all_names.py`。正式 MPC/WGSBN/JPL 引文决定命名对象与类别；网页只提供中文名称和中国关联线索。人物的职业、任职机构和研究领域不会替代人物本身。
+交叉核对结果保存在 `data/china_name_overrides.json`。它是人工整理的覆盖层，不因写入文件
+就自动成为独立证据。正式 MPC/WGSBN/JPL 引文优先决定命名对象与类别；辅助网页只提供
+中文名称和中国关联线索。人物的职业、任职机构和研究领域不会替代人物本身。
 
 ## 未证实记录的单次人工式判读
 

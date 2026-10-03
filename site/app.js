@@ -220,7 +220,7 @@ function renderDetail(item) {
       ${line("名称来源", item.os)}${line("来源判定", item.origin)}
       ${line("来源置信度", item.oc)}${line("复核状态", item.ost)}
       ${line("判定依据", item.oe)}${line("判定方法", item.om)}
-      ${line("名称词汇状态", item.lex)}${line("词汇语言", item.lang || "不判定")}
+      ${line("名称类型", item.lex)}${line("名称来源语言", item.lang || "无法确定")}
       ${line("语言置信度", item.lc)}${line("语言证据", item.le)}
     </dl></section>
     ${item.a1d || item.a2d || item.a3d ? `<details class="audit"><summary>历史复核记录</summary><section><dl>

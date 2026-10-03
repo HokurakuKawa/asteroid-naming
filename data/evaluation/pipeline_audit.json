@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "catalog": "F:\\codex\\小行星名字\\asteroid-naming-static\\site\\data\\catalog.json",
+  "record_count": 26522,
+  "method_counts": {
+    "curated-convention": 28,
+    "blind-agreement": 21852,
+    "single-reading": 2146,
+    "expert-override": 1713,
+    "single-reading-abstained": 3,
+    "china-cross-review": 780
+  },
+  "method_provenance": {
+    "curated-convention": "manually-maintained lookup",
+    "blind-agreement": "keyword-or-regex-rule-output",
+    "single-reading": "stored review record; model/provider identity not independently verifiable",
+    "expert-override": "curated-override-file; authoring method not proven by catalog metadata",
+    "single-reading-abstained": "stored review record; model/provider identity not independently verifiable",
+    "china-cross-review": "curated-override-file with external cross-reference"
+  },
+  "code_findings": [
+    {
+      "severity": "critical",
+      "file": "scripts/expert_review_all_names.py",
+      "finding": "profile_a and profile_b are regex/keyword functions, not experts or independent agents.",
+      "evidence": "regex_ast_detected=True"
+    },
+    {
+      "severity": "critical",
+      "file": "scripts/expert_review_all_names.py",
+      "finding": "arbitrate() can return the previous category through prior-best-guess."
+    },
+    {
+      "severity": "critical",
+      "file": "scripts/expert_review_all_names.py",
+      "finding": "status_for(score, category) converts a heuristic score into 已证实."
+    },
+    {
+      "severity": "high",
+      "file": "scripts/apply_single_reviews.py",
+      "finding": "24,373 legacy 已证实 records are frozen by hash and therefore excluded from correction."
+    },
+    {
+      "severity": "high",
+      "file": "scripts/enrich_name_origins.py",
+      "finding": "mpc-citation-plus-existing-classification copies an existing class after only detecting that a citation exists."
+    },
+    {
+      "severity": "high",
+      "file": "scripts/reclassify_name_languages.py",
+      "finding": "rule-based language inference must not be reported as semantic verification."
+    }
+  ],
+  "research_completion": "not established by this audit",
+  "safe_uses_of_legacy_scripts": [
+    "candidate retrieval",
+    "batching",
+    "format checks",
+    "regression comparison"
+  ]
+}

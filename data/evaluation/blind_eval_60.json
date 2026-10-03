@@ -1,0 +1,851 @@
+{
+  "schema_version": 1,
+  "purpose": "blind semantic evaluation of asteroid namesake, category, and language judgements",
+  "selection_seed": 20261003,
+  "created_at": "2026-10-03T06:31:14.156717+00:00",
+  "blindness_guarantee": "No legacy category, score, explanation, or status is included.",
+  "development_count": 40,
+  "holdout_count": 20,
+  "records": [
+    {
+      "n": 2084,
+      "name": "Okayama",
+      "raw_evidence": {
+        "official_naming_citation": "Named for the station of the Tokyo Astronomical Observatory at which the Japanese 1.9-m reflector is located. Name proposed by the discoverer, following a suggestion by K. Tomita, who made an accidental discovery of this object at Okayama as 1965 HA.",
+        "discovery_date": "1935-02-07",
+        "discovery_site": "Uccle",
+        "discoverer": "8151 Arend, S. J.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "91344a4a23149e4cc27033967334f8202f139df93e0a1c9093b60ce451fd545d"
+      },
+      "sampling_stratum": "institution-person-confusion",
+      "split": "development"
+    },
+    {
+      "n": 31109,
+      "name": "Janpalouš",
+      "raw_evidence": {
+        "official_naming_citation": "Jan Palouš (b. 1949) supervises dynamical studies of galaxies in the Astronomical Institute of the Czech Academy of Sciences. As a leading representative in both Czech and international astronomical bodies he was instrumental in negotiating the entry of the Czech Republic into the European Southern Observatory.",
+        "discovery_date": "1997-08-14",
+        "discovery_site": "Klet",
+        "discoverer": "63641 Tichy, M., Moravec, Z.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "6f10eee77e50fd882adb9338570d623217cb3aa3fd1fe56e0cca7ca193bcc365"
+      },
+      "sampling_stratum": "institution-person-confusion",
+      "split": "development"
+    },
+    {
+      "n": 35170,
+      "name": "Mizunochisato",
+      "raw_evidence": {
+        "official_naming_citation": "Chisato Mizuno (1878–1941) was a Japanese amateur astronomer. He was an honorary member of the Oriental Astronomical Association, and was instrumental in establishing Japan''s first public observatory, the Kurashiki Observatory, in 1926.",
+        "discovery_date": "1993-10-08",
+        "discovery_site": "Kitami",
+        "discoverer": "Endate, K., Watanabe, K.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "7bd6700a33adcf795a8c9e521d8dbee55b41e74e8611571975f674fc1ed6d9eb"
+      },
+      "sampling_stratum": "institution-person-confusion",
+      "split": "holdout"
+    },
+    {
+      "n": 3593,
+      "name": "Osip",
+      "raw_evidence": {
+        "official_naming_citation": "Named in honor of David J. Osip. As an undergraduate at the Massachusetts Institute of Technology, Osip was involved in a number of projects concerning solar system occultation research, including both lunar occultations and the prediction of occultations of stars by Saturn's rings. In his current role as a research assistant at Lowell Observatory, he has taken part in asteroid occultation chases and has participated in an extensive program of cometary research. This research has involved the observation of comets using both photoelectric photometry and CCD imaging. Citation provided by D. G. Schleicher at the request of the discoverer.",
+        "discovery_date": "1981-03-02",
+        "discovery_site": "Siding Spring",
+        "discoverer": "18452 Bus, S. J.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "9a9a8d5861be26b679f00f8700ef05c326d869628ef99898d55bb8a7b914120f"
+      },
+      "sampling_stratum": "institution-person-confusion",
+      "split": "development"
+    },
+    {
+      "n": 296968,
+      "name": "Ignatianum",
+      "raw_evidence": {
+        "official_naming_citation": "Ignatianum is the Jesuit University of Philosophy and Education in Krakow, Poland. This College is officially recognized by the state of Poland. In 1932, as the Faculty of Philosophy, it became a Catholic university.",
+        "discovery_date": "2010-03-12",
+        "discovery_site": "Moletai",
+        "discoverer": "84384 Cernis, K., Zdanavicius, J.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "7f912f132e049f75c915db7aaef09d85a2d1d26fab85a26a12cd98323da61c63"
+      },
+      "sampling_stratum": "institution-person-confusion",
+      "split": "development"
+    },
+    {
+      "n": 6204,
+      "name": "MacKenzie",
+      "raw_evidence": {
+        "official_naming_citation": "Named in honor of Norman MacKenzie, a leading scholar of the poetry of Gerard Manley Hopkins. Professor of English at the University of Rhodesia from 1954 to 1964, he has subsequently been at Queen's University in Canada. His works include co-editing the fourth edition of Hopkins' Poems (1967) and most recently the Oxford English Texts Poetical Works of Gerard Manley Hopkins (1990). MacKenzie has followed Hopkins' close observation of nature, especially astronomy, and has maintained an active interest in the sky throughout his life. Name proposed and citation prepared by D. H. Levy.",
+        "discovery_date": "1981-05-06",
+        "discovery_site": "Palomar",
+        "discoverer": "24919 Shoemaker, C. S.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "8b0fc2c1ce66f61eeef346308fdeeb5c1cf9ad688e016712a1601e2598823e3c"
+      },
+      "sampling_stratum": "institution-person-confusion",
+      "split": "holdout"
+    },
+    {
+      "n": 13286,
+      "name": "Adamchauvin",
+      "raw_evidence": {
+        "official_naming_citation": "Christiane Adam Chauvin (b. 1952), of Paris Observatory, is responsible for research relationships with the European Community. The name was suggested by M. Fulchignoni.",
+        "discovery_date": "1998-08-20",
+        "discovery_site": "Anderson Mesa",
+        "discoverer": "46110 LONEOS",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "53b9cc293bbdcb9b7d245c5e12b02f13650424b86581fe45ff691213a35416dd"
+      },
+      "sampling_stratum": "institution-person-confusion",
+      "split": "development"
+    },
+    {
+      "n": 4828,
+      "name": "Misenus",
+      "raw_evidence": {
+        "official_naming_citation": "Named for Aeneas' herald and trumpeter. As Virgil tells it, Misenus unluckily blew on a conch shell just as the Trojan wanderers were making landfall in Italy, near Cumae, and the clear note of the shell so enraged the god Triton that he killed Misenus and threw his body on the beach. In later years a Roman fleet was stationed near the legendary place, at Misenum, named after Misenus. Name and citation provided by R. Preston at the request of the discoverers.",
+        "discovery_date": "1988-09-11",
+        "discovery_site": "Palomar",
+        "discoverer": "18647 Shoemaker, C. S.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "00e2c88a8b69641dfb3a2a8471be622a2f6b44223b99d924c9905acd3f7b58cc"
+      },
+      "sampling_stratum": "myth-concept-confusion",
+      "split": "development"
+    },
+    {
+      "n": 2347,
+      "name": "Vinata",
+      "raw_evidence": {
+        "official_naming_citation": "Named for a daughter of Prajapati and wife of the sage Kasyapa in the mythology of India. She laid only two eggs, while her sister and Kasyapa's other wife laid a thousand. After five hundred years her sister's eggs hatched into serpents. Jealous and impatient, she broke the shell of one of her two eggs to find Aruna inside with only his upper half developed. The second egg hatched into Garuda, who had such spiritual purity as to exceed that of all his thousand half-brothers. Named by the Minor Planet Names Committee following a suggestion by F. Pilcher.",
+        "discovery_date": "1936-10-07",
+        "discovery_site": "Flagstaff",
+        "discoverer": "21606 Giclas, H. L.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "b20465752e96a8295e73701a7da8bc73ef1ba5b1cc6f3c50479f18115fcfe019"
+      },
+      "sampling_stratum": "myth-concept-confusion",
+      "split": "holdout"
+    },
+    {
+      "n": 3990,
+      "name": "Heimdal",
+      "raw_evidence": {
+        "official_naming_citation": "Named after the god of dawn and light in Norse mythology, son of Odin, born of nine virgins (all sisters). He is the watchman of the Aesir and guards Bifrost, the bridge between heaven and earth, against the giants. He is famous for his eyesight and can hear the grass grow. When he blows his lure Gjallarhorn it is heard throughout the world.",
+        "discovery_date": "1987-09-25",
+        "discovery_site": "Brorfelde",
+        "discoverer": "22500 Jensen, P.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "c416aa2ab16a50cac5f9f1bbf678f61c654438180024581d7d21bb7263a1c3c2"
+      },
+      "sampling_stratum": "myth-concept-confusion",
+      "split": "development"
+    },
+    {
+      "n": 2202,
+      "name": "Pele",
+      "raw_evidence": {
+        "official_naming_citation": "Named for the goddess of fire in Hawaiian legend. She made her home in the volcano Kilauea, after being driven out of the western sea by her angry sister, the sea goddess.",
+        "discovery_date": "1972-09-07",
+        "discovery_site": "Mount Hamilton",
+        "discoverer": "5360 Klemola, A. R.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "e03fc05b0514bd10f06835c066ca25c91d2e5996e66e792f1eae4873a0fc2f06"
+      },
+      "sampling_stratum": "myth-concept-confusion",
+      "split": "development"
+    },
+    {
+      "n": 11284,
+      "name": "Belenus",
+      "raw_evidence": {
+        "official_naming_citation": "Belenus, husband of Belisana, is the Gaulish god of light, with responsibilities also to sheep and cattle.",
+        "discovery_date": "1990-01-21",
+        "discovery_site": "Caussols",
+        "discoverer": "38200 Maury, A.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "09b2af1c174f0f4e89eaf71b606de84670af4eb6a039360de52ad2f5f7824521"
+      },
+      "sampling_stratum": "myth-concept-confusion",
+      "split": "holdout"
+    },
+    {
+      "n": 12923,
+      "name": "Zephyr",
+      "raw_evidence": {
+        "official_naming_citation": "The word zephyr derives from the name of the ancient Greek god of the west wind, Zephyros. The name was suggested by M. Smitherman.",
+        "discovery_date": "1999-04-11",
+        "discovery_site": "Anderson Mesa",
+        "discoverer": "52768 LONEOS",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "3d91674bb6e6312116c94dda0f64a105b88879fe2f9c64ea0f0d5278d0185cc6"
+      },
+      "sampling_stratum": "myth-concept-confusion",
+      "split": "development"
+    },
+    {
+      "n": 2025,
+      "name": "Nortia",
+      "raw_evidence": {
+        "official_naming_citation": "Nortia was the Etruscan goddess of fortune who was worshipped at Volsinii. Each year a nail was driven into the wall of her temple, for the purpose of counting the years. Named by the Minor Planet Names Committee following a suggestion by F. Pilcher.",
+        "discovery_date": "1953-06-06",
+        "discovery_site": "Johannesburg",
+        "discoverer": "21128 Churms, J.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "1988dd3135f0fa84845ed821a9f757000bc190bd92440ee66add351951b7b869"
+      },
+      "sampling_stratum": "myth-concept-confusion",
+      "split": "development"
+    },
+    {
+      "n": 7497,
+      "name": "Guangcaishiye",
+      "raw_evidence": {
+        "official_naming_citation": "Named for the Glory Project (Guangcai Shiye), an open poverty relief activity in China. The project actively assists the poor with training, initiating enterprises, developing resources and carrying out commerce. Its operation promotes traditional Chinese virtues and advances the prospects of the poor.",
+        "discovery_date": "1995-12-17",
+        "discovery_site": "Xinglong",
+        "discoverer": "35486 Beijing Schmidt CCD Asteroid Program",
+        "catalog_source_url": "https://ssd-api.jpl.nasa.gov/sbdb.api?des=7497&discovery=1&raw-citation=1&no-orbit=1",
+        "citation_sha256": "6e4e648f51fb1861bdd8e77157594799c4e2f73365328946b25e7d5116869d59"
+      },
+      "sampling_stratum": "fiction-work-character",
+      "split": "holdout"
+    },
+    {
+      "n": 238817,
+      "name": "Titeuf",
+      "raw_evidence": {
+        "official_naming_citation": "Titeuf is the title of a comic strip and the name of its teenage hero, created by Swiss cartoonist Philippe Chappuis (b. 1957), better known as Zep. In the series Zep shows a child's view on adult attitudes and institutions.",
+        "discovery_date": "2005-08-10",
+        "discovery_site": "Vicques",
+        "discoverer": "76677 Ory, M.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "c88b592509a2c1b797b06848af77e1afaea74cb752092f6bd1bb7bffa791f3b8"
+      },
+      "sampling_stratum": "fiction-work-character",
+      "split": "development"
+    },
+    {
+      "n": 25954,
+      "name": "Trantow",
+      "raw_evidence": {
+        "official_naming_citation": "Donald \"Don\" Trantow (b. 1942) is a long-time supporter of Lowell Observatory, currently serving on the Lowell Advisory Board. He operates a private observatory on Bainbridge Island, Washington. Don shares his love of astronomy with friends, neighbors, school groups and amateur astronomy clubs.",
+        "discovery_date": "2001-03-19",
+        "discovery_site": "Anderson Mesa",
+        "discoverer": "105282 LONEOS",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "d94eed9eb1aa6522303db9287bd98b9f2f64e162716e62998b348baf8bb1a0f6"
+      },
+      "sampling_stratum": "fiction-work-character",
+      "split": "development"
+    },
+    {
+      "n": 83464,
+      "name": "Irishmccalla",
+      "raw_evidence": {
+        "official_naming_citation": "Nellie Elizabeth \"Irish\" McCalla (1929-2002) was an American film actress and artist. She produced over 1000 paintings and numerous limited-edition lithographs. She was a member of Woman Artists of the American West. Her art often featured themes from the Old West and the sweet innocence of youth.",
+        "discovery_date": "2001-09-19",
+        "discovery_site": "Goodricke-Pigott",
+        "discoverer": "54829 Tucker, R. A.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "bc32d556b65dc26ede2b1e28985a837e98e7abf733603d7546aa2c57511675cc"
+      },
+      "sampling_stratum": "fiction-work-character",
+      "split": "holdout"
+    },
+    {
+      "n": 23937,
+      "name": "Delibes",
+      "raw_evidence": {
+        "official_naming_citation": "Léo Delibes (1836-1891) wrote several classical ballets, including Coppelia and Sylvia. He also composed the opera Lakhmé. His works accompanied many observing nights in the control room of the telescope with which this minor planet was discovered.",
+        "discovery_date": "1998-10-15",
+        "discovery_site": "Caussols",
+        "discoverer": "63173 ODAS",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "ccb5e84d7e8be629ada387aaa5ca386f77af8c34a7f113cf8c66e668d7db6f18"
+      },
+      "sampling_stratum": "fiction-work-character",
+      "split": "development"
+    },
+    {
+      "n": 2200,
+      "name": "Pasadena",
+      "raw_evidence": {
+        "official_naming_citation": "Named for a suburb of Los Angeles, California. Prominent astronomical institutions in Pasadena are the California Institute of Technology (which operates Palomar Observatory), the Mount Wilson Observatory of the Carnegie Institute of Washington, and the Jet Propulsion Laboratory. Name proposed by E. Bowell.",
+        "discovery_date": "1960-09-24",
+        "discovery_site": "Palomar",
+        "discoverer": "5524 van Houten, C. J., van Houten-Groeneveld, I., Gehrels, T.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "2a2ee1a6962d6d7f6e26bc92c983f52ce83318efed6a65e8dac9a7de4fec1c93"
+      },
+      "sampling_stratum": "fiction-work-character",
+      "split": "development"
+    },
+    {
+      "n": 8379,
+      "name": "Straczynski",
+      "raw_evidence": {
+        "official_naming_citation": "Named in honor of J. Michael Straczynski (b. 1954), creator, executive producer, and writer of Babylon 5 , an award-winning science-fiction novel for television that chronicles the story of the last of a series of space stations, the last best hope for peace in the galaxy. Straczynski has been involved in genre television for many years, editing and writing for a number of popular series. He has also published many short stories, an anthology and two fantasy/horror novels. Straczynski's primary criterion for a good science-fiction television series is that it must be good science fiction and good television. With Babylon 5 he succeeded superbly. Name proposed by J. Scotti, W. Bottke and D. Durda. Citation by D. Durda.",
+        "discovery_date": "1992-09-27",
+        "discovery_site": "Kitt Peak",
+        "discoverer": "33790 Spacewatch",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "16072454db2731510233cad21bb2e2de5e7df8008732da1d299337be82d6b09f"
+      },
+      "sampling_stratum": "fiction-work-character",
+      "split": "holdout"
+    },
+    {
+      "n": 4680,
+      "name": "Lohrmann",
+      "raw_evidence": {
+        "official_naming_citation": "Named for Wilhelm Gotthelf Lohrmann, an amateur astronomer and author of the famous lunar topographic atlas \"Topographie der sichtbaren Mondoberflache\" (1824). Lorhmann was director of the Dresden \"Mathematisch- Physikalischer Salon\". When H. U. Sandig founded the Institute of Geodetical Astronomy at the Dresden University of Technology in 1961, he chose the name of Lohrmann for his new institute, now known as the Lohrmann Observatory.",
+        "discovery_date": "1937-08-31",
+        "discovery_site": "Bergedorf",
+        "discoverer": "18461 Sandig, H.-U.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "1c796bee0db618d2d00adefabf069bb1a6c14b258ee6255f5fe2b83cde39e614"
+      },
+      "sampling_stratum": "multiple-or-constructed-name",
+      "split": "development"
+    },
+    {
+      "n": 4102,
+      "name": "Gergana",
+      "raw_evidence": {
+        "official_naming_citation": "Gergana Georgieva Gelkova (b. 2000) is the adorable grandniece of the discoverer. The name also honors the discoverer's parents, combining their first names Georgy and Ana.",
+        "discovery_date": "1988-10-15",
+        "discovery_site": "Smolyan",
+        "discoverer": "51186 Ivanova, V. G.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "b5249aaf84b15b966debfd957a27e5c90a9354a13afd51261486140d0c069bb6"
+      },
+      "sampling_stratum": "multiple-or-constructed-name",
+      "split": "development"
+    },
+    {
+      "n": 2739,
+      "name": "Taguacipa",
+      "raw_evidence": {
+        "official_naming_citation": "Named for the great Deceiver in Inca mythology. He is the evil dual of the creator of the human race, Viracocha, and turns to evil the good men Viracocha created. The two always traveled in company, and their companionship continues by their being adjacent in the minor planet tables. Named by the Minor Planet Names Committee following a suggestion by F. Pilcher.",
+        "discovery_date": "1952-10-17",
+        "discovery_site": "Mount Wilson",
+        "discoverer": "22496 Brady, J. L.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "15a617fc4334d185bd64ae654db103098b12865dd8c97a102afac68bca45c366"
+      },
+      "sampling_stratum": "multiple-or-constructed-name",
+      "split": "holdout"
+    },
+    {
+      "n": 6258,
+      "name": "Rodin",
+      "raw_evidence": {
+        "official_naming_citation": "Named for the French sculptor Auguste Rodin (1840–1917). In his sculptures Rodin tried to express personal inner feelings with bearing and gestures. He was one of the first sculptors to abandon the classicistic style of Thorvaldsen and Canova. Among his most famous works are The Citizens of Calais, The Kiss and The Thinker.",
+        "discovery_date": "1973-09-30",
+        "discovery_site": "Palomar",
+        "discoverer": "26765 van Houten, C. J., van Houten-Groeneveld, I., Gehrels, T.",
+        "catalog_source_url": "http://www.wikidata.org/entity/Q30755",
+        "citation_sha256": "59110d7909b0bccdcd283d8a52907c4587af6e1aab41f80eac0f4f397fd5d3f7"
+      },
+      "sampling_stratum": "multiple-or-constructed-name",
+      "split": "development"
+    },
+    {
+      "n": 4077,
+      "name": "Asuka",
+      "raw_evidence": {
+        "official_naming_citation": "Named for the Asuka Era, from the fifth and sixth centuries, when the capital was in the Asuka area in the central part of Japan.",
+        "discovery_date": "1982-12-13",
+        "discovery_site": "Kiso",
+        "discoverer": "21608 Kosai, H., Hurukawa, K.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "e4edb506ae18c6467f4d2ac0b3b6c1f630b70845de4afba947ce75ad66b1dde0"
+      },
+      "sampling_stratum": "multiple-or-constructed-name",
+      "split": "development"
+    },
+    {
+      "n": 4253,
+      "name": "Märker",
+      "raw_evidence": {
+        "official_naming_citation": "Named after Wolfgang Märker, owner and director of the Märker cement factory at Harburg, located on the edge of the Ries impact crater, Germany. Märker and his forebears have maintained a long tradition of support for geological research in one of the world's best studied impact craters. Märker's responsible interest in the Ries geology and his involvement in the production of special cement from local impact breccias has kept quarries in operation that have yielded invaluable information about the Ries crater. This has been of fundamental importance for research opportunities in the field of impact cratering. Citation provided by Dieter Stoffler at the request of the discoverers.",
+        "discovery_date": "1985-10-11",
+        "discovery_site": "Palomar",
+        "discoverer": "18140 Shoemaker, C. S.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "1a5c228833e549d4a55ff7210a401b97f36a9a45f5af4448f544bf13ea3303b5"
+      },
+      "sampling_stratum": "multiple-or-constructed-name",
+      "split": "holdout"
+    },
+    {
+      "n": 3187,
+      "name": "Dalian",
+      "raw_evidence": {
+        "official_naming_citation": "Named for the city in northeastern China, located on the southern tip of the Liao Dong peninsula. A center for industry, technology and education, Dalian is a port city and a tourist center.",
+        "discovery_date": "1977-10-10",
+        "discovery_site": "Nanking",
+        "discoverer": "22497 Purple Mountain Observatory",
+        "catalog_source_url": "https://ssd-api.jpl.nasa.gov/sbdb.api?des=3187&discovery=1&raw-citation=1&no-orbit=1",
+        "citation_sha256": "323ee9d356862c85d626d47e66c49a156adb1a653555c757c4bcf3840ba1b8be"
+      },
+      "sampling_stratum": "multiple-or-constructed-name",
+      "split": "development"
+    },
+    {
+      "n": 594913,
+      "name": "'Ayló'chaxnim",
+      "raw_evidence": {
+        "official_naming_citation": "The name 'Ayló'chaxnim means “Venus Girl” in the language of the Pauma Band of Luiseño Indians whose ancestral lands included Palomar Mountain. It refers to this object being the first discovered with an orbit contained entirely within the orbit of Venus.",
+        "discovery_date": "2020-01-04",
+        "discovery_site": "Palomar",
+        "discoverer": "Zwicky Transient Facility",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "fca4f3ae3a6815df4944f4870e7d8d96269fe422d383107626193f2fdd0572a2"
+      },
+      "sampling_stratum": "language-or-etymology",
+      "split": "development"
+    },
+    {
+      "n": 299792,
+      "name": "Celeritas",
+      "raw_evidence": {
+        "official_naming_citation": "The speed of light in a vacuum, commonly denoted c, is a universal physical constant that is equal to 299,792,458 meters per second. The word “celeritas” means “speed” in Latin.",
+        "discovery_date": "2006-09-18",
+        "discovery_site": "Kitt Peak",
+        "discoverer": "Spacewatch",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "976ba71ec865c1d3cc94f6367b237b4c189bf75f2356236d389daf669efa5cb8"
+      },
+      "sampling_stratum": "language-or-etymology",
+      "split": "holdout"
+    },
+    {
+      "n": 189011,
+      "name": "Ogmios",
+      "raw_evidence": {
+        "official_naming_citation": "Ogmios is the Celtic patron god of scholars and the personification of eloquence and persuasiveness. Inventor of the runic language of the Druids, he escorted souls on their journey to the afterlife. He is represented as an old man, with a bald head and dressed in a lion skin.",
+        "discovery_date": "1997-07-08",
+        "discovery_site": "Caussols",
+        "discoverer": "64314 ODAS",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "cf58dc297a5070eb6d67ea6cb3ee848c57e263c918017f0672e3b1f447d35a30"
+      },
+      "sampling_stratum": "language-or-etymology",
+      "split": "development"
+    },
+    {
+      "n": 14566,
+      "name": "Hōkūleʻa",
+      "raw_evidence": {
+        "official_naming_citation": "Hōkūleʻa is the Hawaiian word for the star Arcturus. It is also the name of a double-hulled sailing canoe used to retrace ancient ocean crossings of the ancestral Hawaiians, who navigated using stellar observations.",
+        "discovery_date": "1998-06-19",
+        "discovery_site": "Anderson Mesa",
+        "discoverer": "48158 LONEOS",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "0ecc43d75dab1303b3012b39fbe61217a96e777451cd3c646b86ccf948f78516"
+      },
+      "sampling_stratum": "language-or-etymology",
+      "split": "development"
+    },
+    {
+      "n": 61344,
+      "name": "Jicakyoryokutai",
+      "raw_evidence": {
+        "official_naming_citation": "Jicakyoryokutai, which means “Jica volunteer” in Japanese, is the name of the volunteer corps of the Japan International Cooperation Agency, which started in 1965. It has been engaged in a wide variety of volunteer activities in developing countries to assist in the development of each country.",
+        "discovery_date": "2000-08-03",
+        "discovery_site": "Bisei SG Center",
+        "discoverer": "BATTeRS",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "272468d849e9f3ca908b4053048a4eb0f038e5f3de20e08eea0108e7b7fee18d"
+      },
+      "sampling_stratum": "language-or-etymology",
+      "split": "holdout"
+    },
+    {
+      "n": 18286,
+      "name": "Kneipp",
+      "raw_evidence": {
+        "official_naming_citation": "German priest Sebastian Kneipp (1821-1897), skilled in the art of healing, introduced manifold applications of cold and warm water and suggested that a healthy way of living conformed to nature. His papers were translated into many languages and were an essential influence on modern physical therapeutics and balneology.",
+        "discovery_date": "1973-10-27",
+        "discovery_site": "Tautenburg",
+        "discoverer": "42676 Borngen, F.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "002384b791dabf6babbcbfb4a57eb20cff31497103dc2735ccd2f4ae9918ec1d"
+      },
+      "sampling_stratum": "language-or-etymology",
+      "split": "development"
+    },
+    {
+      "n": 348239,
+      "name": "Societàdante",
+      "raw_evidence": {
+        "official_naming_citation": "The Società Dante Alighieri is a society that promotes Italian culture and language around the world. It was founded in July 1889 and named after Dante Alighieri (1265-1321), a major Italian poet of the Middle Ages.",
+        "discovery_date": "2004-09-20",
+        "discovery_site": "Andrushivka",
+        "discoverer": "89836 Andrushivka",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "96498b48c015e2f5452693ec799f4162c79538edad3aeda1d2b4926781cb303f"
+      },
+      "sampling_stratum": "language-or-etymology",
+      "split": "development"
+    },
+    {
+      "n": 52271,
+      "name": "Lecorbusier",
+      "raw_evidence": {
+        "official_naming_citation": "Swiss-French Le Corbusier (1887-1965) was one of the most influential architects and city planners of the modern age. In his numerous writings he presented his new ideas and conceptions of form.",
+        "discovery_date": "1988-09-08",
+        "discovery_site": "Tautenburg",
+        "discoverer": "48398 Borngen, F.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "b39d6e300d3bec4bba3a78ccb30935bb2954cd7da9605dc13172ad3966a38245"
+      },
+      "sampling_stratum": "place-background-confusion",
+      "split": "holdout"
+    },
+    {
+      "n": 724932,
+      "name": "Pozniakas",
+      "raw_evidence": {
+        "official_naming_citation": "Danas Pozniakas (1939–2005) was a Lithuanian heavyweight boxer and Olympic champion. He won the gold medal at the 1968 Mexico City Summer Olympics. Pozniakas was also a two-time European champion and a prominent figure in international boxing during the 1960s. Pozniakas is remembered as one of Lithuania’s greatest boxers of all time.",
+        "discovery_date": "2008-08-31",
+        "discovery_site": "Moletai",
+        "discoverer": "Cernis, K., Zdanavicius, J.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "24c2ae32a568d9ab0f979741f665fe725b027fd51626e1dd34b948a1ba650882"
+      },
+      "sampling_stratum": "place-background-confusion",
+      "split": "development"
+    },
+    {
+      "n": 3083,
+      "name": "OAFA",
+      "raw_evidence": {
+        "official_naming_citation": "Named in honor of the Observatorio Astronomico Felix Aguilar, established on 1953 Sept. 28 under the auspices of the National San Juan University in San Juan province, Argentina. OAFA has made important contributions to astronomy in the areas of meridian and extrameridian astrometry. Since 1974 the observing station at El Leoncito, operated in collaboration with Yale University and now known as the Dr. Carlos U. Cesco Observatory, has been a branch of OAFA.",
+        "discovery_date": "1974-06-17",
+        "discovery_site": "El Leoncito",
+        "discoverer": "19333 Felix Aguilar Observatory",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "9b61e7fd957f4eec7c8c2fff1e6002deedeb1df55769daca41621b8afa3153b2"
+      },
+      "sampling_stratum": "place-background-confusion",
+      "split": "development"
+    },
+    {
+      "n": 13126,
+      "name": "Calbuco",
+      "raw_evidence": {
+        "official_naming_citation": "Calbuco is a strato volcano in southern Chile, southeast of Lake Llanquihue. On 2015 April 22 the volcano, after having lain dormant for decades, erupted twice in the space of a few hours, spewing ash and lava all over the sparsely-populated mountainous area.",
+        "discovery_date": "1994-08-10",
+        "discovery_site": "La Silla",
+        "discoverer": "94385 Elst, E. W.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "946660b885ff2d1bb2b4690fcc3820c6019cc18108cd81022a37723c85c9b582"
+      },
+      "sampling_stratum": "place-background-confusion",
+      "split": "holdout"
+    },
+    {
+      "n": 10125,
+      "name": "Stenkyrka",
+      "raw_evidence": {
+        "official_naming_citation": "Stenkyrka, a coastal parish on Gotland, hosts one of the largest church towers on the island. In the church can be found the oldest dated gravestone on the island, from the year 1200.",
+        "discovery_date": "1993-03-21",
+        "discovery_site": "La Silla",
+        "discoverer": "56958 UESAC",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "6bec85661f71779a0530a7a7398b1147402def1eea88b1b7600283524276f4bd"
+      },
+      "sampling_stratum": "place-background-confusion",
+      "split": "development"
+    },
+    {
+      "n": 7788,
+      "name": "Tsukuba",
+      "raw_evidence": {
+        "official_naming_citation": "Named for the city located in the southwest of Ibaraki prefecture. Originally a region of pastoral farms at the foot of Mt. Tsukuba, it dramatically changed with the establishment in 1973 of the University of Tsukuba, from which the discoverer graduated. The city is now also home to 32 national laboratories and is known as the `academic capital' of Japan.",
+        "discovery_date": "1994-12-05",
+        "discovery_site": "Kuma Kogen",
+        "discoverer": "30803 Nakamura, A.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "d051556fc3c0468d8703743c50926bd16fa70a4d4fba4c9ebfba61a38f547f61"
+      },
+      "sampling_stratum": "place-background-confusion",
+      "split": "development"
+    },
+    {
+      "n": 2078,
+      "name": "Nanking",
+      "raw_evidence": {
+        "official_naming_citation": "Named for the city on whose outskirts the Purple Mountain Observatory is located. On the southern bank of the Yangtze River in central eastern China, Nanking served as China's capital during several imperial periods prior to the 15th century. It is the capital of Kiansu province of the People's Republic today.",
+        "discovery_date": "1975-01-12",
+        "discovery_site": "Nanking",
+        "discoverer": "4786 Purple Mountain Observatory",
+        "catalog_source_url": "https://ssd-api.jpl.nasa.gov/sbdb.api?des=2078&discovery=1&raw-citation=1&no-orbit=1",
+        "citation_sha256": "e914d2636eef06162fddf1f697c366c09c5c37b6c01bcdfdf530676d775d484e"
+      },
+      "sampling_stratum": "place-background-confusion",
+      "split": "holdout"
+    },
+    {
+      "n": 13433,
+      "name": "Phelps",
+      "raw_evidence": {
+        "official_naming_citation": "Kels Gordon Phelps (b. 1988) is a finalist in the 2002 Discovery Channel Young Scientist Challenge (DCYSC), a middle school science competition, for his biochemistry, medicine, health, and microbiology project. He attends the East Middle School, Butte, Montana.",
+        "discovery_date": "1999-11-03",
+        "discovery_site": "Socorro",
+        "discoverer": "46766 LINEAR",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "61feeff11b4aad2c849513b9f11c444b407a9c0a104a850ca4644e979082c6d0"
+      },
+      "sampling_stratum": "person-biography",
+      "split": "development"
+    },
+    {
+      "n": 15407,
+      "name": "Udakiyoo",
+      "raw_evidence": {
+        "official_naming_citation": "Kiyoo Uda (1959-2009) was a potter at Shigaraki-ware and an amateur astronomer. He observed meteors, variable stars and occultations enthusiastically and made great contributions to astronomical popularization in Shiga prefecture.",
+        "discovery_date": "1997-11-24",
+        "discovery_site": "Moriyama",
+        "discoverer": "70409 Ikari, Y.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "fc1c6e15d4472114db48a3fccf3d9cddb500253b73167fc06109939f4d240da6"
+      },
+      "sampling_stratum": "person-biography",
+      "split": "development"
+    },
+    {
+      "n": 15922,
+      "name": "Masajisaito",
+      "raw_evidence": {
+        "official_naming_citation": "Amateur astronomer Masaji Saito (b. 1955) makes his living constructing and restoring traditional Japanese structures, shrines and temples. Active in astronomical education and popularization in his native area, he is also a free-lance photographer.",
+        "discovery_date": "1997-11-01",
+        "discovery_site": "Kitami",
+        "discoverer": "62354 Endate, K., Watanabe, K.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "7b3137388cf5a314b07355c0e608f3121b580bfa300b9238782ff76f32970db7"
+      },
+      "sampling_stratum": "person-biography",
+      "split": "holdout"
+    },
+    {
+      "n": 33376,
+      "name": "Medi",
+      "raw_evidence": {
+        "official_naming_citation": "Enrico Medi (1911-1974), a distinguished Italian physicist who studied under Fermi and held university positions in Palermo and Rome, was director of the National Institute of Geophysics, vice president of EURATOM and a great popularizer of scientific knowledge for the sake of humanity.",
+        "discovery_date": "1999-02-06",
+        "discovery_site": "Pianoro",
+        "discoverer": "50253 Goretti, V.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "4ae7be642b24b242ad5182e64ccbdce429a7fc9308a26c565003e4813bd6b52b"
+      },
+      "sampling_stratum": "person-biography",
+      "split": "development"
+    },
+    {
+      "n": 303648,
+      "name": "Mikszáth",
+      "raw_evidence": {
+        "official_naming_citation": "Kálmán Mikszáth (1847-1910) was a Hungarian novelist and journalist, whose novels contained social commentary, satire and humorous anecdotes. His early stories were based on the lives of peasants and artisans. His later stories became increasingly critical of the aristocracy and the burden they placed on Hungarian society.",
+        "discovery_date": "2005-05-27",
+        "discovery_site": "Piszkesteto",
+        "discoverer": "90381 Sarneczky, K.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "8b04713f3cfc448b0ab03e2b4782dc965af2b4401b138d7179ea7a8a7a40f35a"
+      },
+      "sampling_stratum": "person-biography",
+      "split": "development"
+    },
+    {
+      "n": 12158,
+      "name": "Tape",
+      "raw_evidence": {
+        "official_naming_citation": "Walter Tape (b. 1941) is an Alaskan mathematician. With his book Atmospheric halos he made an outstanding contribution to the popularization of these beautiful phenomena. The name was suggested by G. P. Können and M. Drummen.",
+        "discovery_date": "1973-09-29",
+        "discovery_site": "Palomar",
+        "discoverer": "67759 van Houten, C. J., van Houten-Groeneveld, I., Gehrels, T.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "87b680a3cfc48cab50c87addaf136ca970395a25b6006ba66245369310c82785"
+      },
+      "sampling_stratum": "person-biography",
+      "split": "holdout"
+    },
+    {
+      "n": 12446,
+      "name": "Juliabryant",
+      "raw_evidence": {
+        "official_naming_citation": "Australian astrophysicist Julia Bryant (b. 1971) is recognized for her past, present and future contributions to science, family and friendship.",
+        "discovery_date": "1996-08-15",
+        "discovery_site": "Macquarie",
+        "discoverer": "47300 McNaught, R. H., Child, J. B.",
+        "catalog_source_url": "https://minorplanetcenter.net/iau/lists/MPNames.html",
+        "citation_sha256": "a7491b071477e13ec020526eb0475db11dbda0f4494345cf60a355afae04b213"
+      },
+      "sampling_stratum": "person-biography",
+      "split": "development"
+    },
+    {
+      "n": 24533,
+      "name": "Kokhirova",
+      "raw_evidence": {
+        "official_naming_citation": "Gulchekhra I. Kokhirova (b. 1962) is a scientist at the Institute of Astrophysics of the Academy of Sciences of the Republic of Tajikistan. She has operated a fireball network responsible for determining the radiants, velocities and orbits for more than 200 events.",
+        "discovery_date": "2001-02-02",
+        "discovery_site": "Anderson Mesa",
+        "discoverer": "89083 LONEOS",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "7ee4ac4b5ed1621956c96e833bd4e02a20d2627a20937691e6cdcbe934c25300"
+      },
+      "sampling_stratum": "event-or-concept",
+      "split": "development"
+    },
+    {
+      "n": 20030,
+      "name": "Bawtenheimer",
+      "raw_evidence": {
+        "official_naming_citation": "Daniel C. Bawtenheimer (1900–1981) was a Canadian amateur astronomer who helped found the RASC Windsor Centre in 1944, serving as the first Secretary and then President in 1948–1949 and 1955. He built a 0.25-m telescope, hosted club events annually at his backyard observatory, inspired a generation of young enthusiasts and won the RASC Service Award in 1965.",
+        "discovery_date": "1992-03-01",
+        "discovery_site": "La Silla",
+        "discoverer": "UESAC",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "75949864d58e4480d21a200f2a1e22ecbdeeff92a7a5f4d10dcf4077db39c23c"
+      },
+      "sampling_stratum": "event-or-concept",
+      "split": "holdout"
+    },
+    {
+      "n": 3855,
+      "name": "Pasasymphonia",
+      "raw_evidence": {
+        "official_naming_citation": "Named in honor of the Pasadena Symphony, now celebrating its 60th anniversary. The orchestra has brought artistic recognition to honor the community. Under the brilliant musical direction of Maestro Jorge Mester, the symphony has won nationwide acclaim as an ensemble of outstanding musicians dedicated to the performance of a richly diverse repertoire. Name suggested by Edith Roberts and endorsed by the discoverer.",
+        "discovery_date": "1986-07-04",
+        "discovery_site": "Palomar",
+        "discoverer": "13484 Helin, E. F.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "4166bc2d7a5e3dd313bcd9586cf527437641843874560ba527b2468adaae8858"
+      },
+      "sampling_stratum": "event-or-concept",
+      "split": "development"
+    },
+    {
+      "n": 1768,
+      "name": "Appenzella",
+      "raw_evidence": {
+        "official_naming_citation": "Appenzella, named by the discoverer in honor of the Swiss Canton of Appenzell, on the occasion of the 150th anniversary of the Kantonsschule Trogen (Appenzell-Ausserrhoden).",
+        "discovery_date": "1965-09-23",
+        "discovery_site": "Zimmerwald",
+        "discoverer": "3297 Wild, P.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "bfecc1b9872b48f12d62f693a0bb592a09a74fae72b21441ebce594e394baac4"
+      },
+      "sampling_stratum": "event-or-concept",
+      "split": "development"
+    },
+    {
+      "n": 19183,
+      "name": "Amati",
+      "raw_evidence": {
+        "official_naming_citation": "The Amati family of violin makers worked in Cremona in the sixteenth and seventeenth centuries, establishing the renowned \"Cremoneser School\". The best known member was Niccolo Amati (1596-1684), the teacher of Guarneri and Stradivari. The Amatis created a type of violin that is still effective today.",
+        "discovery_date": "1991-10-05",
+        "discovery_site": "Tautenburg",
+        "discoverer": "42677 Borngen, F., Schmadel, L. D.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "67bdc0dba2600e280fff210058b7db8cc011d5ca590232c10795ab246d06122f"
+      },
+      "sampling_stratum": "event-or-concept",
+      "split": "holdout"
+    },
+    {
+      "n": 249516,
+      "name": "Aretha",
+      "raw_evidence": {
+        "official_naming_citation": "Aretha Franklin (b. 1942) is an American singer known as the Queen of Soul who has won 17 Grammy Awards and has influenced countless singers. She recorded such hits as \"Respect\", \"Chain of Fools\" and \"Think\". She was awarded the Presidential Medal of Freedom in 2005.",
+        "discovery_date": "2010-02-15",
+        "discovery_site": "WISE",
+        "discoverer": "89086 WISE",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "1f678107c2a695562f67815e4cfd30c1e22ed43ecc968741b227fe5a3ac94e6a"
+      },
+      "sampling_stratum": "event-or-concept",
+      "split": "development"
+    },
+    {
+      "n": 4130,
+      "name": "Ramanujan",
+      "raw_evidence": {
+        "official_naming_citation": "Named in memory of Srinivasa Ramanujan (1887-1920), the Indian mathematical genius who has been classed with Euler and Jacobi and is regarded as one of the truly great algorists in the history of mathematics. His work on the theory of partitions, done in Cambridge in collaboration with Hardy, won him worldwide recognition, and he became the first Indian mathematician to be elected a fellow of the Royal Society. The Hardy-Ramanujan theory led to the circle method, which is today one of the most powerful tools in analytic number theory. Ramanujan gave an analytic expression for pi that has been used on powerful digital computers to generate accurate values to seventeen million decimal places. Terminally ill, he returned to India in 1919 and spent his last year in Madras on further mathematical investigations, which he recorded in a notebook. This notebook was subsequently lost, eventually to be retrieved as it was about to be incinerated in Cambridge following the death of the mathematician Watson. G. E. Andrews resurrected the notebook in 1976 and by making it available for wide study caused a revival of interest in Ramanujan's work. Citation prepared by D. C. V. Mallik.",
+        "discovery_date": "1988-02-17",
+        "discovery_site": "Kavalur",
+        "discoverer": "15261 Rajamohan, R.",
+        "catalog_source_url": "https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/",
+        "citation_sha256": "60a7397c58d6cbf21163f2e8def7a58bd175a65fae781dc61d57901308c00447"
+      },
+      "sampling_stratum": "event-or-concept",
+      "split": "development"
+    },
+    {
+      "n": 1,
+      "name": "Ceres",
+      "raw_evidence": {
+        "official_naming_citation": null,
+        "discovery_date": "1801-01-01",
+        "discovery_site": "Palermo",
+        "discoverer": "Piazzi, G.",
+        "catalog_source_url": null,
+        "citation_sha256": null
+      },
+      "sampling_stratum": "no-formal-citation",
+      "split": "holdout"
+    },
+    {
+      "n": 2,
+      "name": "Pallas",
+      "raw_evidence": {
+        "official_naming_citation": null,
+        "discovery_date": "1802-03-28",
+        "discovery_site": "Bremen",
+        "discoverer": "Olbers, H. W.",
+        "catalog_source_url": null,
+        "citation_sha256": null
+      },
+      "sampling_stratum": "no-formal-citation",
+      "split": "development"
+    },
+    {
+      "n": 3,
+      "name": "Juno",
+      "raw_evidence": {
+        "official_naming_citation": null,
+        "discovery_date": "1804-09-01",
+        "discovery_site": "Lilienthal",
+        "discoverer": "Harding, K.",
+        "catalog_source_url": null,
+        "citation_sha256": null
+      },
+      "sampling_stratum": "no-formal-citation",
+      "split": "development"
+    },
+    {
+      "n": 4,
+      "name": "Vesta",
+      "raw_evidence": {
+        "official_naming_citation": null,
+        "discovery_date": "1807-03-29",
+        "discovery_site": "Bremen",
+        "discoverer": "Olbers, H. W.",
+        "catalog_source_url": null,
+        "citation_sha256": null
+      },
+      "sampling_stratum": "no-formal-citation",
+      "split": "holdout"
+    }
+  ]
+}

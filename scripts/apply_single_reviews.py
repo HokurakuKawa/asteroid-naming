@@ -21,18 +21,27 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CATALOG = ROOT / "site" / "data" / "catalog.json"
 EXPECTED_TARGETS = 2149
 EXPECTED_CONFIRMED = 24373
-CONFIRMED_BASELINE_SHA256 = "b244f220ef6e0a8686283f2ea6fa5f2b12f522acf5e15594fc6360740237f0af"
+CONFIRMED_BASELINE_SHA256 = "6f5d9f80c6e61738634c665bb593153132bc7835a29d15a2cc3694fc56790726"
+LANGUAGE_FIELDS = {
+    "lang", "lex", "le", "lc", "language_method", "language_review_status",
+}
 
 CATEGORIES = {
     "人物纪念", "地理地名", "机构与团体", "科学与技术", "文化与艺术",
-    "自然与生物", "事件与概念", "神话人物", "神话与宗教", "来源未考证",
+    "自然与生物", "事件与概念", "神话人物", "神话与宗教", "其他", "来源未考证",
 }
 GRADES = {"E0", "E1", "E2", "E3", "E4"}
 GRADE_CAP = {"E0": 59, "E1": 59, "E2": 79, "E3": 89, "E4": 99}
 
 
 def semantic_hash(records: list[dict]) -> str:
-    raw = json.dumps(records, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    # Language enrichment is an independent, replayable layer.  Freeze every
+    # naming-origin field while allowing that layer to be regenerated.
+    stable_records = [
+        {key: value for key, value in record.items() if key not in LANGUAGE_FIELDS}
+        for record in records
+    ]
+    raw = json.dumps(stable_records, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 

@@ -88,8 +88,10 @@ class SingleReaderReviewTests(unittest.TestCase):
 
         self.assertEqual(self.by_number[134340]["fs"], "低置信度推测")
         self.assertEqual(self.by_number[134340]["eg"], "E0")
-        self.assertEqual(self.by_number[469219]["fs"], "来源未考证")
-        self.assertEqual(self.by_number[469219]["dm"], "single-reading-abstained")
+        self.assertEqual(self.by_number[1125]["reason"], "地理地名")
+        self.assertEqual(self.by_number[469219]["reason"], "其他")
+        self.assertEqual(self.by_number[469219]["fs"], "低置信度推测")
+        self.assertEqual(self.by_number[469219]["dm"], "single-reading")
 
     def test_application_is_idempotent(self):
         replayed = apply_reviews(copy.deepcopy(self.result), [(p, load_batch(p)) for p in BATCHES])

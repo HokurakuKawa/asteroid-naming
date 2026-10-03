@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小行星命名研究库</title>
+  <meta name="description" content="检索已经命名小行星的 MPC 命名引文、发现资料与名称语言证据。">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__inner">
+      <p class="eyebrow">MINOR PLANET NAMING ARCHIVE</p>
+      <h1>小行星命名研究库</h1>
+      <div id="loader" class="load-orbit" role="status" aria-label="正在加载数据库"><span></span></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="stats" class="stats" aria-label="数据库统计"></section>
+
+    <section class="workspace">
+      <div class="search-card">
+        <label class="search-field">
+          <span>全文检索</span>
+          <input id="query" type="search" placeholder="名称、编号、引文、发现者或地点" autocomplete="off">
+        </label>
+        <label><span>命名理由</span><select id="reason"><option value="">全部理由类型</option></select></label>
+        <label><span>名称来源语言</span><select id="language"><option value="">全部来源语言</option></select></label>
+        <label><span>可信度状态</span><select id="confidence"><option value="">全部可信度</option></select></label>
+        <label><span>证据等级</span><select id="evidence"><option value="">全部证据等级</option></select></label>
+        <label><span>复核路径</span><select id="decision"><option value="">全部复核路径</option></select></label>
+        <label><span>发现年份</span><input id="year" type="number" min="1800" max="2100" placeholder="例如 1971"></label>
+        <label><span>排序</span><select id="sort"><option value="number">编号</option><option value="name">名称</option><option value="discovery">发现日期</option></select></label>
+        <button id="clear" type="button">清除条件</button>
+      </div>
+
+      <div class="content-grid">
+        <section class="results-card">
+          <div class="section-head">
+            <div><p class="eyebrow">SEARCH RESULTS</p><h2 id="resultTitle">记录</h2></div>
+            <div class="pager">
+              <button id="prev" type="button" aria-label="上一页">←</button>
+              <span id="pageInfo">1 / 1</span>
+              <button id="next" type="button" aria-label="下一页">→</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>编号与名称</th><th>发现</th><th>理由</th><th>名称来源语言</th></tr></thead>
+              <tbody id="rows"><tr><td colspan="4">正在载入…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside id="detail" class="detail-card">
+          <p class="empty">点击一条记录查看官方命名引文和完整字段。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="distribution-card">
+      <div class="section-head"><div><p class="eyebrow">OVERVIEW</p><h2>命名理由分布</h2></div></div>
+      <div id="distribution" class="distribution"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>数据依据：IAU Minor Planet Center 公共资料 · <a href="https://docs.minorplanetcenter.net/mpc-ops-docs/apis/list/" target="_blank" rel="noopener noreferrer">名称与命名引文</a> · <a href="https://www.minorplanetcenter.net/iau/lists/NumberedMPs.html" target="_blank" rel="noopener noreferrer">发现资料</a></span>
+  </footer>
+  <script src="./app.js?v=7"></script>
+</body>
+</html>

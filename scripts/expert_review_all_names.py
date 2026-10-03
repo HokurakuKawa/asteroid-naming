@@ -1,9 +1,11 @@
-"""Build auditable expert-style origin reviews for the complete static catalog.
+"""LEGACY keyword/regex candidate classifier.
 
-The program creates blind evidence packets, runs two independent semantic
-profiles, applies a conservative arbiter, merges expert-curated overrides and
-stores a clear Chinese explanation plus an explicitly non-probabilistic
-confidence score for every record.
+Despite historical names in this file, ``profile_a`` and ``profile_b`` are
+ordinary rule functions.  They do not call a model, are not experts, and are
+not independent agents.  Their output is suitable only for candidate routing
+and regression comparison, not for claiming that a record was researched.
+New work should use the blind semantic-evaluation workflow documented in
+``docs/classification-review-protocol.md``.
 """
 
 from __future__ import annotations
@@ -210,7 +212,7 @@ def arbitrate(text: str, name: str, a: dict, b: dict, previous: str | None) -> d
     decisive = profile_a(text, name)
     if decisive["category"] and decisive["category"] in {a["category"], b["category"]}:
         return {"category": decisive["category"], "namesake": decisive["namesake"],
-                "type": decisive["type"], "path": "adjudicated", "flags": ["agent-conflict"]}
+                "type": decisive["type"], "path": "adjudicated", "flags": ["rule-conflict"]}
     if previous and previous != UNVERIFIED:
         return {"category": previous, "namesake": name, "type": TYPE_ZH.get(previous),
                 "path": "prior-best-guess", "flags": ["no-new-decisive-evidence"]}
@@ -474,7 +476,16 @@ def main() -> None:
     parser.add_argument("--output", type=Path)
     parser.add_argument("--cache-dir", type=Path, default=Path(".expert-cache"))
     parser.add_argument("--override", type=Path, action="append", default=[])
+    parser.add_argument(
+        "--allow-legacy-rule-output", action="store_true",
+        help="acknowledge that this produces rule candidates, not semantic research",
+    )
     args = parser.parse_args()
+    if not args.allow_legacy_rule_output:
+        parser.error(
+            "deprecated rule classifier: pass --allow-legacy-rule-output only for "
+            "candidate generation or regression comparison"
+        )
     review(args.catalog, args.output or args.catalog, args.cache_dir, args.override)
 
 

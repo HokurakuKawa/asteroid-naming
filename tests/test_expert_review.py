@@ -8,7 +8,7 @@ from scripts.expert_review_all_names import arbitrate, profile_a, profile_b
 CATALOG = Path(__file__).parents[1] / "site" / "data" / "catalog.json"
 
 
-class ExpertReviewRuleTests(unittest.TestCase):
+class LegacyRuleCandidateTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         payload = json.loads(CATALOG.read_text(encoding="utf-8"))
